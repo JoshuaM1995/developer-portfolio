@@ -437,6 +437,49 @@ const FadeInLeftOnLoad = ({
   );
 };
 
+const FadeInDownOnLoad = ({
+  children,
+  className = "",
+  delay = 0,
+  ...props
+}) => {
+  const [isMobile, setIsMobile] = useState(false);
+  const [isMounted, setIsMounted] = useState(false);
+
+  useEffect(() => {
+    setIsMounted(true);
+    const checkMobile = () => {
+      setIsMobile(window.innerWidth <= 768);
+    };
+
+    checkMobile();
+    window.addEventListener("resize", checkMobile);
+
+    return () => window.removeEventListener("resize", checkMobile);
+  }, []);
+
+  if (!isMounted) {
+    return <div className={className}>{children}</div>;
+  }
+
+  return (
+    <ClientMotion
+      className={className}
+      variants={fadeInDown}
+      initial="hidden"
+      animate="visible"
+      transition={{
+        duration: isMobile ? 1.2 : 1.5,
+        ease: [0.6, -0.05, 0.01, 0.99],
+        delay,
+      }}
+      {...props}
+    >
+      {children}
+    </ClientMotion>
+  );
+};
+
 export {
   AnimationContainer,
   FadeInUp,
@@ -448,6 +491,7 @@ export {
   FadeInUpOnLoad,
   FadeInRightOnLoad,
   FadeInLeftOnLoad,
+  FadeInDownOnLoad,
   fadeInUp,
   fadeInLeft,
   fadeInRight,

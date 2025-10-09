@@ -1,8 +1,9 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useState, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import { HiMenu, HiX } from "react-icons/hi";
+import { FadeInDownOnLoad } from "./helper/animation-wrapper";
 
 function Navbar() {
   const [isSticky, setIsSticky] = useState(false);
@@ -112,118 +113,121 @@ function Navbar() {
             : "bg-transparent"
         }`}
       >
-        <div
-          className={`flex items-center justify-between py-5 px-6 sm:px-12 mx-auto lg:max-w-[70rem] xl:max-w-[76rem] 2xl:max-w-[92rem]`}
-        >
-          <div className="flex flex-shrink-0 items-center">
-            <Link
-              href="/"
-              className="hidden lg:block text-[#16f2b3] text-3xl font-bold cursor-pointer"
-              onClick={handleLogoClick}
-            >
-              Joshua McNabb
-            </Link>
-          </div>
+        <FadeInDownOnLoad>
+          <div
+            className={`flex items-center justify-between py-5 px-6 sm:px-12 mx-auto lg:max-w-[70rem] xl:max-w-[76rem] 2xl:max-w-[92rem]`}
+          >
+            <div className="flex flex-shrink-0 items-center">
+              <Link
+                href="/"
+                className="hidden lg:block text-[#16f2b3] text-3xl font-bold cursor-pointer"
+                onClick={handleLogoClick}
+              >
+                Joshua McNabb
+              </Link>
+            </div>
 
-          {/* Desktop Navigation */}
-          <ul className="hidden lg:flex lg:space-x-1">
-            <li>
-              <a
-                className="block px-4 py-2 no-underline outline-none hover:no-underline cursor-pointer"
-                href="#hero"
-                onClick={(e) => handleNavClick(e, "hero")}
-              >
-                <div
-                  className={`text-sm transition-colors duration-300 hover:text-pink-600 ${
-                    activeSection === "" ? "text-pink-600" : "text-white"
-                  }`}
+            {/* Desktop Navigation */}
+            <ul className="hidden lg:flex lg:space-x-1">
+              <li>
+                <a
+                  className="block px-4 py-2 no-underline outline-none hover:no-underline cursor-pointer"
+                  href="#hero"
+                  onClick={(e) => handleNavClick(e, "hero")}
                 >
-                  HOME
-                </div>
-              </a>
-            </li>
-            <li>
-              <a
-                className="block px-4 py-2 no-underline outline-none hover:no-underline cursor-pointer"
-                href="#about"
-                onClick={(e) => handleNavClick(e, "about")}
-              >
-                <div
-                  className={`text-sm transition-colors duration-300 hover:text-pink-600 ${
-                    activeSection === "about" ? "text-pink-600" : "text-white"
-                  }`}
+                  <div
+                    className={`text-sm transition-colors duration-300 hover:text-pink-600 ${
+                      activeSection === "" ? "text-pink-600" : "text-white"
+                    }`}
+                  >
+                    HOME
+                  </div>
+                </a>
+              </li>
+              <li>
+                <a
+                  className="block px-4 py-2 no-underline outline-none hover:no-underline cursor-pointer"
+                  href="#about"
+                  onClick={(e) => handleNavClick(e, "about")}
                 >
-                  ABOUT
-                </div>
-              </a>
-            </li>
-            <li>
-              <a
-                className="block px-4 py-2 no-underline outline-none hover:no-underline cursor-pointer"
-                href="#experience"
-                onClick={(e) => handleNavClick(e, "experience")}
-              >
-                <div
-                  className={`text-sm transition-colors duration-300 hover:text-pink-600 ${
-                    activeSection === "experience"
-                      ? "text-pink-600"
-                      : "text-white"
-                  }`}
+                  <div
+                    className={`text-sm transition-colors duration-300 hover:text-pink-600 ${
+                      activeSection === "about" ? "text-pink-600" : "text-white"
+                    }`}
+                  >
+                    ABOUT
+                  </div>
+                </a>
+              </li>
+              <li>
+                <a
+                  className="block px-4 py-2 no-underline outline-none hover:no-underline cursor-pointer"
+                  href="#experience"
+                  onClick={(e) => handleNavClick(e, "experience")}
                 >
-                  EXPERIENCE
-                </div>
-              </a>
-            </li>
-            <li>
-              <a
-                className="block px-4 py-2 no-underline outline-none hover:no-underline cursor-pointer"
-                href="#skills"
-                onClick={(e) => handleNavClick(e, "skills")}
-              >
-                <div
-                  className={`text-sm transition-colors duration-300 hover:text-pink-600 ${
-                    activeSection === "skills" ? "text-pink-600" : "text-white"
-                  }`}
+                  <div
+                    className={`text-sm transition-colors duration-300 hover:text-pink-600 ${
+                      activeSection === "experience"
+                        ? "text-pink-600"
+                        : "text-white"
+                    }`}
+                  >
+                    EXPERIENCE
+                  </div>
+                </a>
+              </li>
+              <li>
+                <a
+                  className="block px-4 py-2 no-underline outline-none hover:no-underline cursor-pointer"
+                  href="#skills"
+                  onClick={(e) => handleNavClick(e, "skills")}
                 >
-                  SKILLS
-                </div>
-              </a>
-            </li>
-            <li>
-              <a
-                className="block px-4 py-2 no-underline outline-none hover:no-underline cursor-pointer"
-                href="#projects"
-                onClick={(e) => handleNavClick(e, "projects")}
-              >
-                <div
-                  className={`text-sm transition-colors duration-300 hover:text-pink-600 ${
-                    activeSection === "projects"
-                      ? "text-pink-600"
-                      : "text-white"
-                  }`}
+                  <div
+                    className={`text-sm transition-colors duration-300 hover:text-pink-600 ${
+                      activeSection === "skills"
+                        ? "text-pink-600"
+                        : "text-white"
+                    }`}
+                  >
+                    SKILLS
+                  </div>
+                </a>
+              </li>
+              <li>
+                <a
+                  className="block px-4 py-2 no-underline outline-none hover:no-underline cursor-pointer"
+                  href="#projects"
+                  onClick={(e) => handleNavClick(e, "projects")}
                 >
-                  PROJECTS
-                </div>
-              </a>
-            </li>
-            <li>
-              <a
-                className="block px-4 py-2 no-underline outline-none hover:no-underline cursor-pointer"
-                href="#education"
-                onClick={(e) => handleNavClick(e, "education")}
-              >
-                <div
-                  className={`text-sm transition-colors duration-300 hover:text-pink-600 ${
-                    activeSection === "education"
-                      ? "text-pink-600"
-                      : "text-white"
-                  }`}
+                  <div
+                    className={`text-sm transition-colors duration-300 hover:text-pink-600 ${
+                      activeSection === "projects"
+                        ? "text-pink-600"
+                        : "text-white"
+                    }`}
+                  >
+                    PROJECTS
+                  </div>
+                </a>
+              </li>
+              <li>
+                <a
+                  className="block px-4 py-2 no-underline outline-none hover:no-underline cursor-pointer"
+                  href="#education"
+                  onClick={(e) => handleNavClick(e, "education")}
                 >
-                  EDUCATION
-                </div>
-              </a>
-            </li>
-            {/* <li>
+                  <div
+                    className={`text-sm transition-colors duration-300 hover:text-pink-600 ${
+                      activeSection === "education"
+                        ? "text-pink-600"
+                        : "text-white"
+                    }`}
+                  >
+                    EDUCATION
+                  </div>
+                </a>
+              </li>
+              {/* <li>
             <Link
               className="block px-4 py-2 no-underline outline-none hover:no-underline"
               href="/blog"
@@ -233,21 +237,22 @@ function Navbar() {
               </div>
             </Link>
           </li> */}
-          </ul>
+            </ul>
 
-          {/* Mobile Hamburger Button */}
-          <button
-            className="lg:hidden text-white hover:text-pink-600 transition-colors duration-300 focus:outline-none p-2 z-[110] relative"
-            onClick={toggleMobileMenu}
-            aria-label="Toggle mobile menu"
-          >
-            {isMobileMenuOpen ? (
-              <HiX className="h-6 w-6" />
-            ) : (
-              <HiMenu className="h-6 w-6" />
-            )}
-          </button>
-        </div>
+            {/* Mobile Hamburger Button */}
+            <button
+              className="lg:hidden text-white hover:text-pink-600 transition-colors duration-300 focus:outline-none p-2 z-[110] relative"
+              onClick={toggleMobileMenu}
+              aria-label="Toggle mobile menu"
+            >
+              {isMobileMenuOpen ? (
+                <HiX className="h-6 w-6" />
+              ) : (
+                <HiMenu className="h-6 w-6" />
+              )}
+            </button>
+          </div>
+        </FadeInDownOnLoad>
       </nav>
 
       {/* Full-Screen Mobile Menu - Outside navbar to avoid transparency issues */}
