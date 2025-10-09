@@ -30,6 +30,14 @@ function Navbar() {
     }
   };
 
+  const handleLogoClick = (e) => {
+    e.preventDefault();
+    window.scrollTo({
+      top: 0,
+      behavior: "smooth",
+    });
+  };
+
   return (
     <>
       {isSticky && <div className="h-[76px]" />}
@@ -48,7 +56,11 @@ function Navbar() {
           }`}
         >
           <div className="flex flex-shrink-0 items-center">
-            <Link href="/" className=" text-[#16f2b3] text-3xl font-bold">
+            <Link
+              href="/"
+              className=" text-[#16f2b3] text-3xl font-bold cursor-pointer"
+              onClick={handleLogoClick}
+            >
               Joshua McNabb
             </Link>
           </div>
