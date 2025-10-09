@@ -4,20 +4,30 @@ import { useEffect, useState } from "react";
 import { FaArrowUp } from "react-icons/fa6";
 
 const DEFAULT_BTN_CLS =
-  "fixed bottom-8 right-6 z-50 flex items-center rounded-full bg-gradient-to-r from-pink-500 to-violet-600 p-4 hover:text-xl transition-all duration-300 ease-out";
+  "fixed bottom-8 right-6 z-50 flex items-center rounded-full bg-gradient-to-r from-pink-500 to-violet-600 p-4 hover:text-xl transition-all duration-500 ease-out transform";
 const SCROLL_THRESHOLD = 50;
 
 const ScrollToTop = () => {
-  const [btnCls, setBtnCls] = useState(DEFAULT_BTN_CLS);
+  const [btnCls, setBtnCls] = useState(
+    DEFAULT_BTN_CLS + " translate-y-4 opacity-0 pointer-events-none"
+  );
 
   useEffect(() => {
     const handleScroll = () => {
       if (window.scrollY > SCROLL_THRESHOLD) {
-        setBtnCls(DEFAULT_BTN_CLS.replace(" hidden", ""));
+        setBtnCls(
+          DEFAULT_BTN_CLS + " translate-y-0 opacity-100 pointer-events-auto"
+        );
       } else {
-        setBtnCls(DEFAULT_BTN_CLS + " hidden");
+        setBtnCls(
+          DEFAULT_BTN_CLS + " translate-y-4 opacity-0 pointer-events-none"
+        );
       }
     };
+
+    // Check initial scroll position
+    handleScroll();
+
     window.addEventListener("scroll", handleScroll, { passive: true });
     return () => {
       window.removeEventListener("scroll", handleScroll, { passive: true });
