@@ -3,30 +3,28 @@ import Redis from "ioredis";
 
 export const dynamic = "force-dynamic";
 
-let redisClient = null;
+const createRedisClient = async () => {
+  const host = process.env.REDIS_HOST || "localhost";
+  const port = parseInt(process.env.REDIS_PORT || "6379");
 
-const getRedisClient = () => {
-  if (!redisClient || redisClient.status === "end") {
-    const host = process.env.REDIS_HOST || "localhost";
-    const port = parseInt(process.env.REDIS_PORT || "6379");
+  const client = new Redis({
+    host,
+    port,
+    connectTimeout: 5000,
+    commandTimeout: 5000,
+    retryStrategy: (times) => {
+      if (times > 3) {
+        return null;
+      }
+      return Math.min(times * 200, 2000);
+    },
+    maxRetriesPerRequest: 3,
+    lazyConnect: true,
+    enableReadyCheck: true,
+  });
 
-    redisClient = new Redis({
-      host,
-      port,
-      connectTimeout: 5000,
-      commandTimeout: 5000,
-      retryStrategy: (times) => {
-        if (times > 2) {
-          return null;
-        }
-        return Math.min(times * 100, 1000);
-      },
-      maxRetriesPerRequest: 2,
-      lazyConnect: false,
-    });
-  }
-
-  return redisClient;
+  await client.connect();
+  return client;
 };
 
 const getClientIp = (request) => {
@@ -51,8 +49,9 @@ const getClientIp = (request) => {
 };
 
 export async function POST(request) {
+  let redis;
   try {
-    const redis = getRedisClient();
+    redis = await createRedisClient();
     const clientIp = getClientIp(request);
     const ipKey = `visitor:ip:${clientIp}`;
     const countKey = "visitor:unique:count";
@@ -81,12 +80,17 @@ export async function POST(request) {
       },
       { status: 500 }
     );
+  } finally {
+    if (redis) {
+      redis.quit();
+    }
   }
 }
 
 export async function GET() {
+  let redis;
   try {
-    const redis = getRedisClient();
+    redis = await createRedisClient();
     const count = await redis.get("visitor:unique:count");
 
     return NextResponse.json({
@@ -103,5 +107,9 @@ export async function GET() {
       },
       { status: 500 }
     );
+  } finally {
+    if (redis) {
+      redis.quit();
+    }
   }
 }
