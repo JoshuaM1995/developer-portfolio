@@ -3,6 +3,7 @@
 import { personalData } from "@/utils/data/personal-data";
 import Image from "next/image";
 import Link from "next/link";
+import GitHubCalendar from "react-github-calendar";
 import { BsGithub, BsLinkedin } from "react-icons/bs";
 import { FaSquareUpwork } from "react-icons/fa6";
 import { MdDownload } from "react-icons/md";
