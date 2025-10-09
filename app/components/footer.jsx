@@ -1,7 +1,6 @@
 // @flow strict
 import Link from "next/link";
-import { CgGitFork } from "react-icons/cg";
-import { IoStar } from "react-icons/io5";
+import { VisitorCounter } from "./visitor-counter";
 
 function Footer() {
   return (
@@ -10,7 +9,7 @@ function Footer() {
         <div className="flex justify-center -z-40">
           <div className="absolute top-0 h-[1px] w-1/2  bg-gradient-to-r from-transparent via-violet-500 to-transparent"></div>
         </div>
-        <div className="flex flex-col md:flex-row items-center justify-between">
+        <div className="flex flex-col md:flex-row items-center justify-between gap-4">
           <p className="text-sm">
             © Developer Portfolio by{" "}
             <Link
@@ -21,6 +20,7 @@ function Footer() {
               Joshua McNabb
             </Link>
           </p>
+          <VisitorCounter />
         </div>
       </div>
     </div>
