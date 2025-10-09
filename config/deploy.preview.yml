@@ -6,7 +6,11 @@ image: joshuamcnabb/portfolio-preview
 
 # Deploy to these servers.
 servers:
-  - 5.78.158.3
+  web:
+    hosts:
+      - 5.78.158.3
+    options:
+      network: "portfolio-preview-network"
 
 # Enable SSL auto certification via Let's Encrypt and allow for multiple apps on a single web server.
 # Remove this section when using multiple web servers and ensure you terminate SSL at your load balancer.
@@ -37,6 +41,9 @@ env:
   secret:
     - EMAIL_ADDRESS
     - RESEND_API_KEY
+  clear:
+    REDIS_HOST: portfolio-preview-redis
+    REDIS_PORT: 6380
 
 ssh:
   user: root
@@ -48,3 +55,15 @@ ssh:
 # version inside the asset_path.
 #
 asset_path: /app/.next
+
+# Use accessory services (secrets come from .kamal/secrets).
+accessories:
+  redis:
+    image: redis:8.2.2-alpine
+    host: 5.78.158.3
+    port: 6380
+    cmd: redis-server --appendonly yes --port 6380
+    directories:
+      - data:/data
+    options:
+      network: "portfolio-preview-network"

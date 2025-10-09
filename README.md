@@ -16,6 +16,12 @@ PNPM is being used as the package manager: https://pnpm.io/installation
 pnpm install
 ```
 
+## Starting Docker Services
+
+```bash
+pnpm services:start
+```
+
 ## Starting Next.js Development Server
 
 ```bash
