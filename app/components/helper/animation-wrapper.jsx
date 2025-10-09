@@ -32,7 +32,7 @@ const AnimationContainer = ({ children, className = "", ...props }) => {
       whileInView="visible"
       viewport={{ once: true, amount: 0.2 }}
       transition={{
-        duration: isMobile ? 1.2 : 1.5,
+        duration: isMobile ? 1.8 : 2.5,
         ease: "easeOut",
       }}
       {...props}
