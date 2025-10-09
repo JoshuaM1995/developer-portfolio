@@ -3,24 +3,30 @@ import Redis from "ioredis";
 
 export const dynamic = "force-dynamic";
 
-const getRedisClient = () => {
-  const host = process.env.REDIS_HOST || "localhost";
-  const port = parseInt(process.env.REDIS_PORT || "6379");
+let redisClient = null;
 
-  return new Redis({
-    host,
-    port,
-    connectTimeout: 5000,
-    commandTimeout: 5000,
-    retryStrategy: (times) => {
-      if (times > 2) {
-        return null;
-      }
-      return Math.min(times * 100, 1000);
-    },
-    maxRetriesPerRequest: 2,
-    lazyConnect: false,
-  });
+const getRedisClient = () => {
+  if (!redisClient || redisClient.status === "end") {
+    const host = process.env.REDIS_HOST || "localhost";
+    const port = parseInt(process.env.REDIS_PORT || "6379");
+
+    redisClient = new Redis({
+      host,
+      port,
+      connectTimeout: 5000,
+      commandTimeout: 5000,
+      retryStrategy: (times) => {
+        if (times > 2) {
+          return null;
+        }
+        return Math.min(times * 100, 1000);
+      },
+      maxRetriesPerRequest: 2,
+      lazyConnect: false,
+    });
+  }
+
+  return redisClient;
 };
 
 const getClientIp = (request) => {
@@ -45,9 +51,8 @@ const getClientIp = (request) => {
 };
 
 export async function POST(request) {
-  const redis = getRedisClient();
-
   try {
+    const redis = getRedisClient();
     const clientIp = getClientIp(request);
     const ipKey = `visitor:ip:${clientIp}`;
     const countKey = "visitor:unique:count";
@@ -76,15 +81,12 @@ export async function POST(request) {
       },
       { status: 500 }
     );
-  } finally {
-    redis.disconnect();
   }
 }
 
 export async function GET() {
-  const redis = getRedisClient();
-
   try {
+    const redis = getRedisClient();
     const count = await redis.get("visitor:unique:count");
 
     return NextResponse.json({
@@ -101,7 +103,5 @@ export async function GET() {
       },
       { status: 500 }
     );
-  } finally {
-    redis.disconnect();
   }
 }
