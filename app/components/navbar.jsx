@@ -240,11 +240,13 @@ function Navbar() {
             className="lg:hidden text-white hover:text-pink-600 transition-colors duration-300 focus:outline-none p-2 z-[110] relative"
             onClick={toggleMobileMenu}
             aria-label="Toggle mobile menu"
+            aria-expanded={isMobileMenuOpen}
+            aria-controls="mobile-menu"
           >
             {isMobileMenuOpen ? (
-              <HiX className="h-6 w-6" />
+              <HiX className="h-6 w-6" aria-hidden="true" />
             ) : (
-              <HiMenu className="h-6 w-6" />
+              <HiMenu className="h-6 w-6" aria-hidden="true" />
             )}
           </button>
         </div>
@@ -252,6 +254,7 @@ function Navbar() {
 
       {/* Full-Screen Mobile Menu - Outside navbar to avoid transparency issues */}
       <div
+        id="mobile-menu"
         ref={mobileMenuRef}
         className={`lg:hidden fixed inset-0 bg-[#0d1224] transform transition-transform duration-500 ease-in-out z-[100] ${
           isMobileMenuOpen ? "translate-y-0" : "-translate-y-full"
@@ -266,7 +269,7 @@ function Navbar() {
               onClick={toggleMobileMenu}
               aria-label="Close mobile menu"
             >
-              <HiX className="h-8 w-8" />
+              <HiX className="h-8 w-8" aria-hidden="true" />
             </button>
           </div>
 
