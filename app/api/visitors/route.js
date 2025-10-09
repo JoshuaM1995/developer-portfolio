@@ -10,6 +10,8 @@ const getRedisClient = () => {
   return new Redis({
     host,
     port,
+    connectTimeout: 3000,
+    commandTimeout: 3000,
     retryStrategy: (times) => {
       if (times > 3) {
         return null;
@@ -17,6 +19,8 @@ const getRedisClient = () => {
       return Math.min(times * 50, 2000);
     },
     maxRetriesPerRequest: 3,
+    lazyConnect: false,
+    enableOfflineQueue: false,
   });
 };
 
