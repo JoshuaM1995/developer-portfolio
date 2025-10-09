@@ -21,27 +21,46 @@ function ContactSection() {
         <ContactForm />
         <div className="lg:w-3/4 ">
           <div className="flex flex-col gap-5 lg:gap-9">
-            <p className="text-sm md:text-xl flex items-center gap-3">
+            <a
+              href={`mailto:${personalData.email}?subject=Contact (Portfolio)`}
+              className="text-sm md:text-xl flex items-center gap-3 group"
+            >
               <MdAlternateEmail
-                className="bg-[#8b98a5] p-2 rounded-full hover:bg-[#16f2b3] hover:scale-110 transition-all duration-300 text-gray-800 cursor-pointer"
+                className="bg-[#8b98a5] p-2 rounded-full group-hover:bg-[#16f2b3] group-hover:scale-110 transition-all duration-300 text-gray-800 cursor-pointer"
                 size={36}
               />
-              <span>{personalData.email}</span>
-            </p>
-            <p className="text-sm md:text-xl flex items-center gap-3">
+              <span className="group-hover:text-[#16f2b3] transition-all duration-300">
+                {personalData.email}
+              </span>
+            </a>
+            <a
+              href={`tel:${personalData.phone}`}
+              className="text-sm md:text-xl flex items-center gap-3 group"
+            >
               <IoMdCall
-                className="bg-[#8b98a5] p-2 rounded-full hover:bg-[#16f2b3] hover:scale-110 transition-all duration-300 text-gray-800 cursor-pointer"
+                className="bg-[#8b98a5] p-2 rounded-full group-hover:bg-[#16f2b3] group-hover:scale-110 transition-all duration-300 text-gray-800 cursor-pointer"
                 size={36}
               />
-              <span>{personalData.phone}</span>
-            </p>
-            <p className="text-sm md:text-xl flex items-center gap-3">
+              <span className="group-hover:text-[#16f2b3] transition-all duration-300">
+                {personalData.phone}
+              </span>
+            </a>
+            <a
+              href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(
+                personalData.address
+              )}`}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-sm md:text-xl flex items-center gap-3 group"
+            >
               <CiLocationOn
-                className="bg-[#8b98a5] p-2 rounded-full hover:bg-[#16f2b3] hover:scale-110 transition-all duration-300 text-gray-800 cursor-pointer"
+                className="bg-[#8b98a5] p-2 rounded-full group-hover:bg-[#16f2b3] group-hover:scale-110 transition-all duration-300 text-gray-800 cursor-pointer"
                 size={36}
               />
-              <span>{personalData.address}</span>
-            </p>
+              <span className="group-hover:text-[#16f2b3] transition-all duration-300">
+                {personalData.address}
+              </span>
+            </a>
           </div>
           <div className="mt-8 lg:mt-16 flex items-center gap-5 lg:gap-10">
             <Link target="_blank" href={personalData.github}>
