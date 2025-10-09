@@ -33,13 +33,18 @@ function ContactSection() {
                 {personalData.email}
               </span>
             </a>
-            <p className="text-sm md:text-xl flex items-center gap-3">
+            <a
+              href={`tel:${personalData.phone}`}
+              className="text-sm md:text-xl flex items-center gap-3 group"
+            >
               <IoMdCall
-                className="bg-[#8b98a5] p-2 rounded-full hover:bg-[#16f2b3] hover:scale-110 transition-all duration-300 text-gray-800 cursor-pointer"
+                className="bg-[#8b98a5] p-2 rounded-full group-hover:bg-[#16f2b3] group-hover:scale-110 transition-all duration-300 text-gray-800 cursor-pointer"
                 size={36}
               />
-              <span>{personalData.phone}</span>
-            </p>
+              <span className="group-hover:text-[#16f2b3] transition-all duration-300">
+                {personalData.phone}
+              </span>
+            </a>
             <p className="text-sm md:text-xl flex items-center gap-3">
               <CiLocationOn
                 className="bg-[#8b98a5] p-2 rounded-full hover:bg-[#16f2b3] hover:scale-110 transition-all duration-300 text-gray-800 cursor-pointer"
