@@ -1,6 +1,7 @@
 // @flow strict
 import Link from "next/link";
 import { VisitorCounter } from "./visitor-counter";
+import { LocalTime } from "./local-time";
 
 function Footer() {
   return (
@@ -20,7 +21,10 @@ function Footer() {
               Joshua McNabb
             </Link>
           </p>
-          <VisitorCounter />
+          <div className="flex flex-wrap items-center justify-center gap-3">
+            <LocalTime />
+            <VisitorCounter />
+          </div>
         </div>
       </div>
     </div>
