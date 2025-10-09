@@ -16,6 +16,7 @@ function Navbar() {
 
       // Check which section is currently in view
       const sections = [
+        "hero",
         "about",
         "experience",
         "skills",
@@ -117,7 +118,7 @@ function Navbar() {
           <div className="flex flex-shrink-0 items-center">
             <Link
               href="/"
-              className="hidden md:block text-[#16f2b3] text-3xl font-bold cursor-pointer"
+              className="hidden lg:block text-[#16f2b3] text-3xl font-bold cursor-pointer"
               onClick={handleLogoClick}
             >
               Joshua McNabb
@@ -125,7 +126,22 @@ function Navbar() {
           </div>
 
           {/* Desktop Navigation */}
-          <ul className="hidden md:flex md:space-x-1">
+          <ul className="hidden lg:flex lg:space-x-1">
+            <li>
+              <a
+                className="block px-4 py-2 no-underline outline-none hover:no-underline cursor-pointer"
+                href="#hero"
+                onClick={(e) => handleNavClick(e, "hero")}
+              >
+                <div
+                  className={`text-sm transition-colors duration-300 hover:text-pink-600 ${
+                    activeSection === "" ? "text-pink-600" : "text-white"
+                  }`}
+                >
+                  HOME
+                </div>
+              </a>
+            </li>
             <li>
               <a
                 className="block px-4 py-2 no-underline outline-none hover:no-underline cursor-pointer"
@@ -221,7 +237,7 @@ function Navbar() {
 
           {/* Mobile Hamburger Button */}
           <button
-            className="md:hidden text-white hover:text-pink-600 transition-colors duration-300 focus:outline-none p-2 z-[110] relative"
+            className="lg:hidden text-white hover:text-pink-600 transition-colors duration-300 focus:outline-none p-2 z-[110] relative"
             onClick={toggleMobileMenu}
             aria-label="Toggle mobile menu"
           >
@@ -237,7 +253,7 @@ function Navbar() {
       {/* Full-Screen Mobile Menu - Outside navbar to avoid transparency issues */}
       <div
         ref={mobileMenuRef}
-        className={`md:hidden fixed inset-0 bg-[#0d1224] transform transition-transform duration-500 ease-in-out z-[100] ${
+        className={`lg:hidden fixed inset-0 bg-[#0d1224] transform transition-transform duration-500 ease-in-out z-[100] ${
           isMobileMenuOpen ? "translate-y-0" : "-translate-y-full"
         }`}
       >
@@ -257,6 +273,30 @@ function Navbar() {
           {/* Mobile Menu Items */}
           <div className="flex-1 flex items-center justify-center">
             <ul className="space-y-4 text-center">
+              <li
+                className={`transform transition-all duration-700 ease-out ${
+                  isMobileMenuOpen
+                    ? "translate-y-0 opacity-100 scale-100"
+                    : "translate-y-8 opacity-0 scale-95"
+                }`}
+                style={{
+                  transitionDelay: isMobileMenuOpen ? "100ms" : "0ms",
+                }}
+              >
+                <a
+                  className="block px-6 py-3 no-underline outline-none hover:no-underline cursor-pointer transition-all duration-300 hover:scale-105"
+                  href="#hero"
+                  onClick={(e) => handleNavClick(e, "hero")}
+                >
+                  <div
+                    className={`text-2xl font-semibold transition-colors duration-300 hover:text-pink-600 ${
+                      activeSection === "" ? "text-pink-600" : "text-white"
+                    }`}
+                  >
+                    HOME
+                  </div>
+                </a>
+              </li>
               <li
                 className={`transform transition-all duration-700 ease-out ${
                   isMobileMenuOpen
