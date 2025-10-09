@@ -33,7 +33,7 @@ const AnimationContainer = ({ children, className = "", ...props }) => {
       viewport={{ once: true, amount: 0.2 }}
       transition={{
         duration: isMobile ? 1.2 : 1.5,
-        ease: [0.6, -0.05, 0.01, 0.99],
+        ease: "easeOut",
       }}
       {...props}
     >
@@ -43,27 +43,27 @@ const AnimationContainer = ({ children, className = "", ...props }) => {
 };
 
 const fadeInUp = {
-  hidden: { opacity: 0, y: 30 },
+  hidden: { opacity: 0, y: 20 },
   visible: { opacity: 1, y: 0 },
 };
 
 const fadeInLeft = {
-  hidden: { opacity: 0, x: -30 },
+  hidden: { opacity: 0, x: -20 },
   visible: { opacity: 1, x: 0 },
 };
 
 const fadeInRight = {
-  hidden: { opacity: 0, x: 30 },
+  hidden: { opacity: 0, x: 20 },
   visible: { opacity: 1, x: 0 },
 };
 
 const fadeInDown = {
-  hidden: { opacity: 0, y: -30 },
+  hidden: { opacity: 0, y: -20 },
   visible: { opacity: 1, y: 0 },
 };
 
 const scaleIn = {
-  hidden: { opacity: 0, scale: 0.8 },
+  hidden: { opacity: 0, scale: 0.9 },
   visible: { opacity: 1, scale: 1 },
 };
 
@@ -72,7 +72,7 @@ const staggerContainer = {
   visible: {
     opacity: 1,
     transition: {
-      staggerChildren: 0.3,
+      staggerChildren: 0.2,
     },
   },
 };
@@ -82,7 +82,7 @@ const staggerContainerFast = {
   visible: {
     opacity: 1,
     transition: {
-      staggerChildren: 0.25,
+      staggerChildren: 0.15,
     },
   },
 };
@@ -92,7 +92,7 @@ const staggerContainerSlow = {
   visible: {
     opacity: 1,
     transition: {
-      staggerChildren: 0.4,
+      staggerChildren: 0.3,
     },
   },
 };
