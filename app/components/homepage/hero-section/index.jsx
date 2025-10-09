@@ -24,6 +24,8 @@ function HeroSection() {
         width={1572}
         height={795}
         className="absolute -top-[98px] -z-10"
+        fetchPriority="high"
+        loading="eager"
       />
 
       <div className="grid grid-cols-1 items-start lg:grid-cols-2 lg:gap-12 gap-y-8">
@@ -48,22 +50,25 @@ function HeroSection() {
                 href={personalData.github}
                 target="_blank"
                 className="transition-all text-pink-500 hover:scale-125 duration-300"
+                aria-label="Visit Joshua McNabb's GitHub profile"
               >
-                <BsGithub size={30} />
+                <BsGithub size={30} aria-hidden="true" />
               </Link>
               <Link
                 href={personalData.linkedIn}
                 target="_blank"
                 className="transition-all text-pink-500 hover:scale-125 duration-300"
+                aria-label="Visit Joshua McNabb's LinkedIn profile"
               >
-                <BsLinkedin size={30} />
+                <BsLinkedin size={30} aria-hidden="true" />
               </Link>
               <Link
                 href={personalData.upwork}
                 target="_blank"
                 className="transition-all text-pink-500 hover:scale-125 duration-300"
+                aria-label="Visit Joshua McNabb's Upwork profile"
               >
-                <FaSquareUpwork size={30} />
+                <FaSquareUpwork size={30} aria-hidden="true" />
               </Link>
             </div>
           </FadeInUpOnLoad>
@@ -76,7 +81,7 @@ function HeroSection() {
               >
                 <button className="px-3 text-xs md:px-8 py-3 md:py-4 bg-[#0d1224] rounded-full border-none text-center md:text-sm font-medium uppercase tracking-wider text-[#ffff] no-underline transition-all duration-200 ease-out  md:font-semibold flex items-center gap-1 hover:gap-3">
                   <span>Contact me</span>
-                  <RiContactsFill size={16} />
+                  <RiContactsFill size={16} aria-hidden="true" />
                 </button>
               </Link>
 
@@ -85,9 +90,10 @@ function HeroSection() {
                 role="button"
                 href={personalData.resume}
                 download
+                aria-label="Download Joshua McNabb's resume"
               >
                 <span>Get Resume</span>
-                <MdDownload size={16} />
+                <MdDownload size={16} aria-hidden="true" />
               </a>
             </div>
           </FadeInUpOnLoad>

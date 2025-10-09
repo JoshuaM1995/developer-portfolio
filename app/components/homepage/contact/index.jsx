@@ -36,10 +36,12 @@ function ContactSection() {
               variants={fadeInUp}
               href={`mailto:${personalData.email}?subject=Contact (Portfolio)`}
               className="text-sm md:text-xl flex items-center gap-3 group"
+              aria-label={`Send email to ${personalData.email}`}
             >
               <MdAlternateEmail
                 className="bg-[#8b98a5] p-2 rounded-full group-hover:bg-[#16f2b3] group-hover:scale-110 transition-all duration-300 text-gray-800 cursor-pointer"
                 size={36}
+                aria-hidden="true"
               />
               <span className="group-hover:text-[#16f2b3] transition-all duration-300">
                 {personalData.email}
@@ -50,10 +52,12 @@ function ContactSection() {
               variants={fadeInUp}
               href={`tel:${personalData.phone}`}
               className="text-sm md:text-xl flex items-center gap-3 group"
+              aria-label={`Call ${personalData.phone}`}
             >
               <IoMdCall
                 className="bg-[#8b98a5] p-2 rounded-full group-hover:bg-[#16f2b3] group-hover:scale-110 transition-all duration-300 text-gray-800 cursor-pointer"
                 size={36}
+                aria-hidden="true"
               />
               <span className="group-hover:text-[#16f2b3] transition-all duration-300">
                 {personalData.phone}
@@ -68,10 +72,12 @@ function ContactSection() {
               target="_blank"
               rel="noopener noreferrer"
               className="text-sm md:text-xl flex items-center gap-3 group"
+              aria-label={`View location on Google Maps: ${personalData.address}`}
             >
               <CiLocationOn
                 className="bg-[#8b98a5] p-2 rounded-full group-hover:bg-[#16f2b3] group-hover:scale-110 transition-all duration-300 text-gray-800 cursor-pointer"
                 size={36}
+                aria-hidden="true"
               />
               <span className="group-hover:text-[#16f2b3] transition-all duration-300">
                 {personalData.address}
@@ -83,26 +89,41 @@ function ContactSection() {
             speed="fast"
           >
             <ClientMotion variants={scaleIn}>
-              <Link target="_blank" href={personalData.github}>
+              <Link
+                target="_blank"
+                href={personalData.github}
+                aria-label="Visit Joshua McNabb's GitHub profile"
+              >
                 <IoLogoGithub
                   className="bg-[#8b98a5] p-3 rounded-full hover:bg-[#16f2b3] hover:scale-110 transition-all duration-300 text-gray-800 cursor-pointer"
                   size={48}
+                  aria-hidden="true"
                 />
               </Link>
             </ClientMotion>
             <ClientMotion variants={scaleIn}>
-              <Link target="_blank" href={personalData.linkedIn}>
+              <Link
+                target="_blank"
+                href={personalData.linkedIn}
+                aria-label="Visit Joshua McNabb's LinkedIn profile"
+              >
                 <BiLogoLinkedin
                   className="bg-[#8b98a5] p-3 rounded-full hover:bg-[#16f2b3] hover:scale-110 transition-all duration-300 text-gray-800 cursor-pointer"
                   size={48}
+                  aria-hidden="true"
                 />
               </Link>
             </ClientMotion>
             <ClientMotion variants={scaleIn}>
-              <Link target="_blank" href={personalData.upwork}>
+              <Link
+                target="_blank"
+                href={personalData.upwork}
+                aria-label="Visit Joshua McNabb's Upwork profile"
+              >
                 <BiLogoUpwork
                   className="bg-[#8b98a5] p-3 rounded-full hover:bg-[#16f2b3] hover:scale-110 transition-all duration-300 text-gray-800 cursor-pointer"
                   size={48}
+                  aria-hidden="true"
                 />
               </Link>
             </ClientMotion>
