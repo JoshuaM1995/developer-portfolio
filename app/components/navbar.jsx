@@ -4,12 +4,14 @@ import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { HiMenu, HiX } from "react-icons/hi";
 import { FadeInDownOnLoad } from "./helper/animation-wrapper";
+import useReducedMotion from "./helper/use-reduced-motion";
 
 function Navbar() {
   const [isSticky, setIsSticky] = useState(false);
   const [activeSection, setActiveSection] = useState("");
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const mobileMenuRef = useRef(null);
+  const { prefersReducedMotion } = useReducedMotion();
 
   useEffect(() => {
     const handleScroll = () => {
@@ -83,7 +85,7 @@ function Navbar() {
 
       window.scrollTo({
         top: offsetPosition,
-        behavior: "smooth",
+        behavior: prefersReducedMotion ? "auto" : "smooth",
       });
 
       // Close mobile menu after navigation
@@ -99,7 +101,7 @@ function Navbar() {
     e.preventDefault();
     window.scrollTo({
       top: 0,
-      behavior: "smooth",
+      behavior: prefersReducedMotion ? "auto" : "smooth",
     });
   };
 

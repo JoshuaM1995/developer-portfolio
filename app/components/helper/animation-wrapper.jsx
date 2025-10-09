@@ -2,10 +2,12 @@
 
 import { useState, useEffect } from "react";
 import ClientMotion from "./client-motion";
+import useReducedMotion from "./use-reduced-motion";
 
 const AnimationContainer = ({ children, className = "", ...props }) => {
   const [isMobile, setIsMobile] = useState(false);
   const [isMounted, setIsMounted] = useState(false);
+  const { prefersReducedMotion } = useReducedMotion();
 
   useEffect(() => {
     setIsMounted(true);
@@ -21,6 +23,11 @@ const AnimationContainer = ({ children, className = "", ...props }) => {
 
   // Always return a regular div during SSR and initial render
   if (!isMounted) {
+    return <div className={className}>{children}</div>;
+  }
+
+  // If user prefers reduced motion, return a static div
+  if (prefersReducedMotion) {
     return <div className={className}>{children}</div>;
   }
 
@@ -100,6 +107,7 @@ const staggerContainerSlow = {
 const FadeInUp = ({ children, className = "", delay = 0, ...props }) => {
   const [isMobile, setIsMobile] = useState(false);
   const [isMounted, setIsMounted] = useState(false);
+  const { prefersReducedMotion } = useReducedMotion();
 
   useEffect(() => {
     setIsMounted(true);
@@ -114,6 +122,10 @@ const FadeInUp = ({ children, className = "", delay = 0, ...props }) => {
   }, []);
 
   if (!isMounted) {
+    return <div className={className}>{children}</div>;
+  }
+
+  if (prefersReducedMotion) {
     return <div className={className}>{children}</div>;
   }
 
@@ -139,6 +151,7 @@ const FadeInUp = ({ children, className = "", delay = 0, ...props }) => {
 const FadeInLeft = ({ children, className = "", delay = 0, ...props }) => {
   const [isMobile, setIsMobile] = useState(false);
   const [isMounted, setIsMounted] = useState(false);
+  const { prefersReducedMotion } = useReducedMotion();
 
   useEffect(() => {
     setIsMounted(true);
@@ -153,6 +166,10 @@ const FadeInLeft = ({ children, className = "", delay = 0, ...props }) => {
   }, []);
 
   if (!isMounted) {
+    return <div className={className}>{children}</div>;
+  }
+
+  if (prefersReducedMotion) {
     return <div className={className}>{children}</div>;
   }
 
@@ -178,6 +195,7 @@ const FadeInLeft = ({ children, className = "", delay = 0, ...props }) => {
 const FadeInRight = ({ children, className = "", delay = 0, ...props }) => {
   const [isMobile, setIsMobile] = useState(false);
   const [isMounted, setIsMounted] = useState(false);
+  const { prefersReducedMotion } = useReducedMotion();
 
   useEffect(() => {
     setIsMounted(true);
@@ -192,6 +210,10 @@ const FadeInRight = ({ children, className = "", delay = 0, ...props }) => {
   }, []);
 
   if (!isMounted) {
+    return <div className={className}>{children}</div>;
+  }
+
+  if (prefersReducedMotion) {
     return <div className={className}>{children}</div>;
   }
 
@@ -217,6 +239,7 @@ const FadeInRight = ({ children, className = "", delay = 0, ...props }) => {
 const FadeInDown = ({ children, className = "", delay = 0, ...props }) => {
   const [isMobile, setIsMobile] = useState(false);
   const [isMounted, setIsMounted] = useState(false);
+  const { prefersReducedMotion } = useReducedMotion();
 
   useEffect(() => {
     setIsMounted(true);
@@ -231,6 +254,10 @@ const FadeInDown = ({ children, className = "", delay = 0, ...props }) => {
   }, []);
 
   if (!isMounted) {
+    return <div className={className}>{children}</div>;
+  }
+
+  if (prefersReducedMotion) {
     return <div className={className}>{children}</div>;
   }
 
@@ -256,6 +283,7 @@ const FadeInDown = ({ children, className = "", delay = 0, ...props }) => {
 const ScaleIn = ({ children, className = "", delay = 0, ...props }) => {
   const [isMobile, setIsMobile] = useState(false);
   const [isMounted, setIsMounted] = useState(false);
+  const { prefersReducedMotion } = useReducedMotion();
 
   useEffect(() => {
     setIsMounted(true);
@@ -270,6 +298,10 @@ const ScaleIn = ({ children, className = "", delay = 0, ...props }) => {
   }, []);
 
   if (!isMounted) {
+    return <div className={className}>{children}</div>;
+  }
+
+  if (prefersReducedMotion) {
     return <div className={className}>{children}</div>;
   }
 
@@ -316,6 +348,7 @@ const StaggerContainer = ({
 const FadeInUpOnLoad = ({ children, className = "", delay = 0, ...props }) => {
   const [isMobile, setIsMobile] = useState(false);
   const [isMounted, setIsMounted] = useState(false);
+  const { prefersReducedMotion } = useReducedMotion();
 
   useEffect(() => {
     setIsMounted(true);
@@ -330,6 +363,10 @@ const FadeInUpOnLoad = ({ children, className = "", delay = 0, ...props }) => {
   }, []);
 
   if (!isMounted) {
+    return <div className={className}>{children}</div>;
+  }
+
+  if (prefersReducedMotion) {
     return <div className={className}>{children}</div>;
   }
 
@@ -359,6 +396,7 @@ const FadeInRightOnLoad = ({
 }) => {
   const [isMobile, setIsMobile] = useState(false);
   const [isMounted, setIsMounted] = useState(false);
+  const { prefersReducedMotion } = useReducedMotion();
 
   useEffect(() => {
     setIsMounted(true);
@@ -373,6 +411,10 @@ const FadeInRightOnLoad = ({
   }, []);
 
   if (!isMounted) {
+    return <div className={className}>{children}</div>;
+  }
+
+  if (prefersReducedMotion) {
     return <div className={className}>{children}</div>;
   }
 
@@ -402,6 +444,7 @@ const FadeInLeftOnLoad = ({
 }) => {
   const [isMobile, setIsMobile] = useState(false);
   const [isMounted, setIsMounted] = useState(false);
+  const { prefersReducedMotion } = useReducedMotion();
 
   useEffect(() => {
     setIsMounted(true);
@@ -416,6 +459,10 @@ const FadeInLeftOnLoad = ({
   }, []);
 
   if (!isMounted) {
+    return <div className={className}>{children}</div>;
+  }
+
+  if (prefersReducedMotion) {
     return <div className={className}>{children}</div>;
   }
 
@@ -445,6 +492,7 @@ const FadeInDownOnLoad = ({
 }) => {
   const [isMobile, setIsMobile] = useState(false);
   const [isMounted, setIsMounted] = useState(false);
+  const { prefersReducedMotion } = useReducedMotion();
 
   useEffect(() => {
     setIsMounted(true);
@@ -459,6 +507,10 @@ const FadeInDownOnLoad = ({
   }, []);
 
   if (!isMounted) {
+    return <div className={className}>{children}</div>;
+  }
+
+  if (prefersReducedMotion) {
     return <div className={className}>{children}</div>;
   }
 
