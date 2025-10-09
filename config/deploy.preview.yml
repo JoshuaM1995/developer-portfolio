@@ -38,7 +38,7 @@ env:
     - EMAIL_ADDRESS
     - RESEND_API_KEY
   clear:
-    REDIS_HOST: 5.78.158.3
+    REDIS_HOST: portfolio-preview-redis
     REDIS_PORT: 6380
 
 ssh:

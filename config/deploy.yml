@@ -38,7 +38,7 @@ env:
     - EMAIL_ADDRESS
     - RESEND_API_KEY
   clear:
-    REDIS_HOST: 5.78.158.3
+    REDIS_HOST: portfolio-redis
     REDIS_PORT: 6379
 
 ssh:
@@ -83,6 +83,6 @@ accessories:
     image: redis:8.2.2-alpine
     host: 5.78.158.3
     port: 6379
-    cmd: redis-server --appendonly yes
+    cmd: redis-server --appendonly yes --port 6379
     directories:
       - data:/data
