@@ -5,13 +5,45 @@ import { useEffect, useState } from "react";
 
 function Navbar() {
   const [isSticky, setIsSticky] = useState(false);
+  const [activeSection, setActiveSection] = useState("");
 
   useEffect(() => {
     const handleScroll = () => {
       setIsSticky(window.scrollY > 100);
+
+      // Check which section is currently in view
+      const sections = [
+        "about",
+        "experience",
+        "skills",
+        "projects",
+        "education",
+      ];
+      const scrollPosition = window.scrollY + 100; // Offset for navbar height
+
+      // Check if we're in the hero section
+      const heroSection = document.getElementById("hero");
+      if (heroSection) {
+        const heroBottom = heroSection.offsetTop + heroSection.offsetHeight;
+        if (scrollPosition < heroBottom) {
+          setActiveSection("");
+          return;
+        }
+      }
+
+      for (let i = sections.length - 1; i >= 0; i--) {
+        const section = document.getElementById(sections[i]);
+        if (section && section.offsetTop <= scrollPosition) {
+          setActiveSection(sections[i]);
+          break;
+        }
+      }
     };
 
     window.addEventListener("scroll", handleScroll);
+
+    // Check initial section on load
+    handleScroll();
 
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
@@ -75,7 +107,11 @@ function Navbar() {
                 href="#about"
                 onClick={(e) => handleNavClick(e, "about")}
               >
-                <div className="text-sm text-white transition-colors duration-300 hover:text-pink-600">
+                <div
+                  className={`text-sm transition-colors duration-300 hover:text-pink-600 ${
+                    activeSection === "about" ? "text-pink-600" : "text-white"
+                  }`}
+                >
                   ABOUT
                 </div>
               </a>
@@ -86,7 +122,13 @@ function Navbar() {
                 href="#experience"
                 onClick={(e) => handleNavClick(e, "experience")}
               >
-                <div className="text-sm text-white transition-colors duration-300 hover:text-pink-600">
+                <div
+                  className={`text-sm transition-colors duration-300 hover:text-pink-600 ${
+                    activeSection === "experience"
+                      ? "text-pink-600"
+                      : "text-white"
+                  }`}
+                >
                   EXPERIENCE
                 </div>
               </a>
@@ -97,7 +139,11 @@ function Navbar() {
                 href="#skills"
                 onClick={(e) => handleNavClick(e, "skills")}
               >
-                <div className="text-sm text-white transition-colors duration-300 hover:text-pink-600">
+                <div
+                  className={`text-sm transition-colors duration-300 hover:text-pink-600 ${
+                    activeSection === "skills" ? "text-pink-600" : "text-white"
+                  }`}
+                >
                   SKILLS
                 </div>
               </a>
@@ -108,7 +154,13 @@ function Navbar() {
                 href="#projects"
                 onClick={(e) => handleNavClick(e, "projects")}
               >
-                <div className="text-sm text-white transition-colors duration-300 hover:text-pink-600">
+                <div
+                  className={`text-sm transition-colors duration-300 hover:text-pink-600 ${
+                    activeSection === "projects"
+                      ? "text-pink-600"
+                      : "text-white"
+                  }`}
+                >
                   PROJECTS
                 </div>
               </a>
@@ -119,7 +171,13 @@ function Navbar() {
                 href="#education"
                 onClick={(e) => handleNavClick(e, "education")}
               >
-                <div className="text-sm text-white transition-colors duration-300 hover:text-pink-600">
+                <div
+                  className={`text-sm transition-colors duration-300 hover:text-pink-600 ${
+                    activeSection === "education"
+                      ? "text-pink-600"
+                      : "text-white"
+                  }`}
+                >
                   EDUCATION
                 </div>
               </a>
