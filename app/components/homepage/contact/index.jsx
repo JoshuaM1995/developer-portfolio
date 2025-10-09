@@ -7,6 +7,14 @@ import { IoLogoGithub, IoMdCall } from "react-icons/io";
 import { MdAlternateEmail } from "react-icons/md";
 import ContactForm from "./contact-form";
 import { BiLogoUpwork } from "react-icons/bi";
+import {
+  FadeInUp,
+  StaggerContainer,
+  ScaleIn,
+  fadeInUp,
+  scaleIn,
+} from "../../helper/animation-wrapper";
+import ClientMotion from "../../helper/client-motion";
 
 function ContactSection() {
   return (
@@ -18,10 +26,14 @@ function ContactSection() {
         <span className="h-36 w-[2px] bg-[#1a1443]"></span>
       </div>
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-16 items-center">
-        <ContactForm />
+        <FadeInUp>
+          <ContactForm />
+        </FadeInUp>
         <div className="lg:w-3/4 ">
-          <div className="flex flex-col gap-5 lg:gap-9">
-            <a
+          <StaggerContainer className="flex flex-col gap-5 lg:gap-9">
+            <ClientMotion
+              as="a"
+              variants={fadeInUp}
               href={`mailto:${personalData.email}?subject=Contact (Portfolio)`}
               className="text-sm md:text-xl flex items-center gap-3 group"
             >
@@ -32,8 +44,10 @@ function ContactSection() {
               <span className="group-hover:text-[#16f2b3] transition-all duration-300">
                 {personalData.email}
               </span>
-            </a>
-            <a
+            </ClientMotion>
+            <ClientMotion
+              as="a"
+              variants={fadeInUp}
               href={`tel:${personalData.phone}`}
               className="text-sm md:text-xl flex items-center gap-3 group"
             >
@@ -44,8 +58,10 @@ function ContactSection() {
               <span className="group-hover:text-[#16f2b3] transition-all duration-300">
                 {personalData.phone}
               </span>
-            </a>
-            <a
+            </ClientMotion>
+            <ClientMotion
+              as="a"
+              variants={fadeInUp}
               href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(
                 personalData.address
               )}`}
@@ -60,28 +76,37 @@ function ContactSection() {
               <span className="group-hover:text-[#16f2b3] transition-all duration-300">
                 {personalData.address}
               </span>
-            </a>
-          </div>
-          <div className="mt-8 lg:mt-16 flex items-center gap-5 lg:gap-10">
-            <Link target="_blank" href={personalData.github}>
-              <IoLogoGithub
-                className="bg-[#8b98a5] p-3 rounded-full hover:bg-[#16f2b3] hover:scale-110 transition-all duration-300 text-gray-800 cursor-pointer"
-                size={48}
-              />
-            </Link>
-            <Link target="_blank" href={personalData.linkedIn}>
-              <BiLogoLinkedin
-                className="bg-[#8b98a5] p-3 rounded-full hover:bg-[#16f2b3] hover:scale-110 transition-all duration-300 text-gray-800 cursor-pointer"
-                size={48}
-              />
-            </Link>
-            <Link target="_blank" href={personalData.upwork}>
-              <BiLogoUpwork
-                className="bg-[#8b98a5] p-3 rounded-full hover:bg-[#16f2b3] hover:scale-110 transition-all duration-300 text-gray-800 cursor-pointer"
-                size={48}
-              />
-            </Link>
-          </div>
+            </ClientMotion>
+          </StaggerContainer>
+          <StaggerContainer
+            className="mt-8 lg:mt-16 flex items-center gap-5 lg:gap-10"
+            speed="fast"
+          >
+            <ClientMotion variants={scaleIn}>
+              <Link target="_blank" href={personalData.github}>
+                <IoLogoGithub
+                  className="bg-[#8b98a5] p-3 rounded-full hover:bg-[#16f2b3] hover:scale-110 transition-all duration-300 text-gray-800 cursor-pointer"
+                  size={48}
+                />
+              </Link>
+            </ClientMotion>
+            <ClientMotion variants={scaleIn}>
+              <Link target="_blank" href={personalData.linkedIn}>
+                <BiLogoLinkedin
+                  className="bg-[#8b98a5] p-3 rounded-full hover:bg-[#16f2b3] hover:scale-110 transition-all duration-300 text-gray-800 cursor-pointer"
+                  size={48}
+                />
+              </Link>
+            </ClientMotion>
+            <ClientMotion variants={scaleIn}>
+              <Link target="_blank" href={personalData.upwork}>
+                <BiLogoUpwork
+                  className="bg-[#8b98a5] p-3 rounded-full hover:bg-[#16f2b3] hover:scale-110 transition-all duration-300 text-gray-800 cursor-pointer"
+                  size={48}
+                />
+              </Link>
+            </ClientMotion>
+          </StaggerContainer>
         </div>
       </div>
     </div>

@@ -1,0 +1,459 @@
+"use client";
+
+import { useState, useEffect } from "react";
+import ClientMotion from "./client-motion";
+
+const AnimationContainer = ({ children, className = "", ...props }) => {
+  const [isMobile, setIsMobile] = useState(false);
+  const [isMounted, setIsMounted] = useState(false);
+
+  useEffect(() => {
+    setIsMounted(true);
+    const checkMobile = () => {
+      setIsMobile(window.innerWidth <= 768);
+    };
+
+    checkMobile();
+    window.addEventListener("resize", checkMobile);
+
+    return () => window.removeEventListener("resize", checkMobile);
+  }, []);
+
+  // Always return a regular div during SSR and initial render
+  if (!isMounted) {
+    return <div className={className}>{children}</div>;
+  }
+
+  // Only use motion.div after client-side hydration
+  return (
+    <ClientMotion
+      className={className}
+      initial="hidden"
+      whileInView="visible"
+      viewport={{ once: true, amount: 0.2 }}
+      transition={{
+        duration: isMobile ? 1.2 : 1.5,
+        ease: [0.6, -0.05, 0.01, 0.99],
+      }}
+      {...props}
+    >
+      {children}
+    </ClientMotion>
+  );
+};
+
+const fadeInUp = {
+  hidden: { opacity: 0, y: 30 },
+  visible: { opacity: 1, y: 0 },
+};
+
+const fadeInLeft = {
+  hidden: { opacity: 0, x: -30 },
+  visible: { opacity: 1, x: 0 },
+};
+
+const fadeInRight = {
+  hidden: { opacity: 0, x: 30 },
+  visible: { opacity: 1, x: 0 },
+};
+
+const fadeInDown = {
+  hidden: { opacity: 0, y: -30 },
+  visible: { opacity: 1, y: 0 },
+};
+
+const scaleIn = {
+  hidden: { opacity: 0, scale: 0.8 },
+  visible: { opacity: 1, scale: 1 },
+};
+
+const staggerContainer = {
+  hidden: { opacity: 0 },
+  visible: {
+    opacity: 1,
+    transition: {
+      staggerChildren: 0.3,
+    },
+  },
+};
+
+const staggerContainerFast = {
+  hidden: { opacity: 0 },
+  visible: {
+    opacity: 1,
+    transition: {
+      staggerChildren: 0.25,
+    },
+  },
+};
+
+const staggerContainerSlow = {
+  hidden: { opacity: 0 },
+  visible: {
+    opacity: 1,
+    transition: {
+      staggerChildren: 0.4,
+    },
+  },
+};
+
+const FadeInUp = ({ children, className = "", delay = 0, ...props }) => {
+  const [isMobile, setIsMobile] = useState(false);
+  const [isMounted, setIsMounted] = useState(false);
+
+  useEffect(() => {
+    setIsMounted(true);
+    const checkMobile = () => {
+      setIsMobile(window.innerWidth <= 768);
+    };
+
+    checkMobile();
+    window.addEventListener("resize", checkMobile);
+
+    return () => window.removeEventListener("resize", checkMobile);
+  }, []);
+
+  if (!isMounted) {
+    return <div className={className}>{children}</div>;
+  }
+
+  return (
+    <ClientMotion
+      className={className}
+      variants={fadeInUp}
+      initial="hidden"
+      whileInView="visible"
+      viewport={{ once: true, amount: 0.3 }}
+      transition={{
+        duration: isMobile ? 1.2 : 1.5,
+        ease: [0.6, -0.05, 0.01, 0.99],
+        delay,
+      }}
+      {...props}
+    >
+      {children}
+    </ClientMotion>
+  );
+};
+
+const FadeInLeft = ({ children, className = "", delay = 0, ...props }) => {
+  const [isMobile, setIsMobile] = useState(false);
+  const [isMounted, setIsMounted] = useState(false);
+
+  useEffect(() => {
+    setIsMounted(true);
+    const checkMobile = () => {
+      setIsMobile(window.innerWidth <= 768);
+    };
+
+    checkMobile();
+    window.addEventListener("resize", checkMobile);
+
+    return () => window.removeEventListener("resize", checkMobile);
+  }, []);
+
+  if (!isMounted) {
+    return <div className={className}>{children}</div>;
+  }
+
+  return (
+    <ClientMotion
+      className={className}
+      variants={fadeInLeft}
+      initial="hidden"
+      whileInView="visible"
+      viewport={{ once: true, amount: 0.3 }}
+      transition={{
+        duration: isMobile ? 1.2 : 1.5,
+        ease: [0.6, -0.05, 0.01, 0.99],
+        delay,
+      }}
+      {...props}
+    >
+      {children}
+    </ClientMotion>
+  );
+};
+
+const FadeInRight = ({ children, className = "", delay = 0, ...props }) => {
+  const [isMobile, setIsMobile] = useState(false);
+  const [isMounted, setIsMounted] = useState(false);
+
+  useEffect(() => {
+    setIsMounted(true);
+    const checkMobile = () => {
+      setIsMobile(window.innerWidth <= 768);
+    };
+
+    checkMobile();
+    window.addEventListener("resize", checkMobile);
+
+    return () => window.removeEventListener("resize", checkMobile);
+  }, []);
+
+  if (!isMounted) {
+    return <div className={className}>{children}</div>;
+  }
+
+  return (
+    <ClientMotion
+      className={className}
+      variants={fadeInRight}
+      initial="hidden"
+      whileInView="visible"
+      viewport={{ once: true, amount: 0.3 }}
+      transition={{
+        duration: isMobile ? 1.2 : 1.5,
+        ease: [0.6, -0.05, 0.01, 0.99],
+        delay,
+      }}
+      {...props}
+    >
+      {children}
+    </ClientMotion>
+  );
+};
+
+const FadeInDown = ({ children, className = "", delay = 0, ...props }) => {
+  const [isMobile, setIsMobile] = useState(false);
+  const [isMounted, setIsMounted] = useState(false);
+
+  useEffect(() => {
+    setIsMounted(true);
+    const checkMobile = () => {
+      setIsMobile(window.innerWidth <= 768);
+    };
+
+    checkMobile();
+    window.addEventListener("resize", checkMobile);
+
+    return () => window.removeEventListener("resize", checkMobile);
+  }, []);
+
+  if (!isMounted) {
+    return <div className={className}>{children}</div>;
+  }
+
+  return (
+    <ClientMotion
+      className={className}
+      variants={fadeInDown}
+      initial="hidden"
+      whileInView="visible"
+      viewport={{ once: true, amount: 0.3 }}
+      transition={{
+        duration: isMobile ? 1.2 : 1.5,
+        ease: [0.6, -0.05, 0.01, 0.99],
+        delay,
+      }}
+      {...props}
+    >
+      {children}
+    </ClientMotion>
+  );
+};
+
+const ScaleIn = ({ children, className = "", delay = 0, ...props }) => {
+  const [isMobile, setIsMobile] = useState(false);
+  const [isMounted, setIsMounted] = useState(false);
+
+  useEffect(() => {
+    setIsMounted(true);
+    const checkMobile = () => {
+      setIsMobile(window.innerWidth <= 768);
+    };
+
+    checkMobile();
+    window.addEventListener("resize", checkMobile);
+
+    return () => window.removeEventListener("resize", checkMobile);
+  }, []);
+
+  if (!isMounted) {
+    return <div className={className}>{children}</div>;
+  }
+
+  return (
+    <ClientMotion
+      className={className}
+      variants={scaleIn}
+      initial="hidden"
+      whileInView="visible"
+      viewport={{ once: true, amount: 0.3 }}
+      transition={{
+        duration: isMobile ? 1.2 : 1.5,
+        ease: [0.6, -0.05, 0.01, 0.99],
+        delay,
+      }}
+      {...props}
+    >
+      {children}
+    </ClientMotion>
+  );
+};
+
+const StaggerContainer = ({
+  children,
+  className = "",
+  speed = "normal",
+  ...props
+}) => {
+  const variants =
+    speed === "fast"
+      ? staggerContainerFast
+      : speed === "slow"
+      ? staggerContainerSlow
+      : staggerContainer;
+
+  return (
+    <AnimationContainer className={className} variants={variants} {...props}>
+      {children}
+    </AnimationContainer>
+  );
+};
+
+// Special component for hero section that animates on page load
+const FadeInUpOnLoad = ({ children, className = "", delay = 0, ...props }) => {
+  const [isMobile, setIsMobile] = useState(false);
+  const [isMounted, setIsMounted] = useState(false);
+
+  useEffect(() => {
+    setIsMounted(true);
+    const checkMobile = () => {
+      setIsMobile(window.innerWidth <= 768);
+    };
+
+    checkMobile();
+    window.addEventListener("resize", checkMobile);
+
+    return () => window.removeEventListener("resize", checkMobile);
+  }, []);
+
+  if (!isMounted) {
+    return <div className={className}>{children}</div>;
+  }
+
+  return (
+    <ClientMotion
+      className={className}
+      variants={fadeInUp}
+      initial="hidden"
+      animate="visible"
+      transition={{
+        duration: isMobile ? 1.2 : 1.5,
+        ease: [0.6, -0.05, 0.01, 0.99],
+        delay,
+      }}
+      {...props}
+    >
+      {children}
+    </ClientMotion>
+  );
+};
+
+const FadeInRightOnLoad = ({
+  children,
+  className = "",
+  delay = 0,
+  ...props
+}) => {
+  const [isMobile, setIsMobile] = useState(false);
+  const [isMounted, setIsMounted] = useState(false);
+
+  useEffect(() => {
+    setIsMounted(true);
+    const checkMobile = () => {
+      setIsMobile(window.innerWidth <= 768);
+    };
+
+    checkMobile();
+    window.addEventListener("resize", checkMobile);
+
+    return () => window.removeEventListener("resize", checkMobile);
+  }, []);
+
+  if (!isMounted) {
+    return <div className={className}>{children}</div>;
+  }
+
+  return (
+    <ClientMotion
+      className={className}
+      variants={fadeInRight}
+      initial="hidden"
+      animate="visible"
+      transition={{
+        duration: isMobile ? 1.2 : 1.5,
+        ease: [0.6, -0.05, 0.01, 0.99],
+        delay,
+      }}
+      {...props}
+    >
+      {children}
+    </ClientMotion>
+  );
+};
+
+const FadeInLeftOnLoad = ({
+  children,
+  className = "",
+  delay = 0,
+  ...props
+}) => {
+  const [isMobile, setIsMobile] = useState(false);
+  const [isMounted, setIsMounted] = useState(false);
+
+  useEffect(() => {
+    setIsMounted(true);
+    const checkMobile = () => {
+      setIsMobile(window.innerWidth <= 768);
+    };
+
+    checkMobile();
+    window.addEventListener("resize", checkMobile);
+
+    return () => window.removeEventListener("resize", checkMobile);
+  }, []);
+
+  if (!isMounted) {
+    return <div className={className}>{children}</div>;
+  }
+
+  return (
+    <ClientMotion
+      className={className}
+      variants={fadeInLeft}
+      initial="hidden"
+      animate="visible"
+      transition={{
+        duration: isMobile ? 1.2 : 1.5,
+        ease: [0.6, -0.05, 0.01, 0.99],
+        delay,
+      }}
+      {...props}
+    >
+      {children}
+    </ClientMotion>
+  );
+};
+
+export {
+  AnimationContainer,
+  FadeInUp,
+  FadeInLeft,
+  FadeInRight,
+  FadeInDown,
+  ScaleIn,
+  StaggerContainer,
+  FadeInUpOnLoad,
+  FadeInRightOnLoad,
+  FadeInLeftOnLoad,
+  fadeInUp,
+  fadeInLeft,
+  fadeInRight,
+  fadeInDown,
+  scaleIn,
+  staggerContainer,
+  staggerContainerFast,
+  staggerContainerSlow,
+};
