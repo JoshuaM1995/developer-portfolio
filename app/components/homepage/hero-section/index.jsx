@@ -25,7 +25,7 @@ function HeroSection() {
     >
       <Image
         src="/hero.svg"
-        alt="Hero"
+        alt="Joshua McNabb - Senior Full-Stack Developer Portfolio Hero Section"
         width={1572}
         height={795}
         className="absolute -top-[98px] -z-10"
