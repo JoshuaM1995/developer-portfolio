@@ -31,7 +31,7 @@ function HeroSection() {
             <br />I am
             <span className="text-pink-500"> {personalData.name}</span>.
             <br />
-            <span className="text-white">I'm a Full-Stack </span>
+            <span className="text-white">I&apos;m a Full-Stack </span>
             <span className="text-[#16f2b3]">Software Developer.</span>
           </h1>
 
