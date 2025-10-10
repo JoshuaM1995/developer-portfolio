@@ -35,8 +35,8 @@ registry:
 builder:
   arch: amd64
   context: .
-  args:
-    NEXT_PUBLIC_GTM: $NEXT_PUBLIC_GTM
+  secrets:
+    - NEXT_PUBLIC_GTM
 
 # Runtime environment variables (available to the running container)
 env:
@@ -46,7 +46,6 @@ env:
   clear:
     REDIS_HOST: portfolio-redis
     REDIS_PORT: 6379
-    NEXT_PUBLIC_GTM: $NEXT_PUBLIC_GTM
 
 ssh:
   user: root
