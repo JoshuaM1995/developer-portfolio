@@ -61,7 +61,7 @@ importers:
         specifier: ^10.4.20
         version: 10.4.21(postcss@8.5.6)
       eslint:
-        specifier: latest
+        specifier: ^9.37.0
         version: 9.37.0(jiti@1.21.7)
       eslint-config-next:
         specifier: 15.1.1
