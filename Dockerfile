@@ -3,6 +3,10 @@ WORKDIR /app
 RUN npm i -g pnpm
 RUN npm i -g next
 
+# Accept build arguments
+ARG NEXT_PUBLIC_SITE_URL
+ENV NEXT_PUBLIC_SITE_URL=$NEXT_PUBLIC_SITE_URL
+
 COPY package*.json ./
 RUN pnpm install
 

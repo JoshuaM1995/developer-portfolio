@@ -47,14 +47,14 @@ export const metadata = {
   openGraph: {
     type: "website",
     locale: "en_CA",
-    url: "https://joshuamcnabb.ca",
+    url: process.env.NEXT_PUBLIC_SITE_URL || "https://joshuamcnabb.ca",
     title: "Joshua McNabb - Full-Stack Software Developer",
     description:
       "Experienced Full-Stack Software Developer specializing in React, Next.js, TypeScript, and Node.js. Based in Calgary, Alberta.",
     siteName: "Joshua McNabb Portfolio",
     images: [
       {
-        url: "/og-image.jpg",
+        url: `${process.env.NEXT_PUBLIC_SITE_URL || 'https://joshuamcnabb.ca'}/og-image.jpg`,
         width: 1200,
         height: 630,
         alt: "Joshua McNabb - Software Developer",
@@ -62,7 +62,7 @@ export const metadata = {
     ],
   },
   alternates: {
-    canonical: "https://joshuamcnabb.ca",
+    canonical: process.env.NEXT_PUBLIC_SITE_URL || "https://joshuamcnabb.ca",
   },
 };
 
