@@ -14,7 +14,11 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
+  lint:
+    uses: ./.github/actions/lint.yml
+
   deploy:
+    needs: lint
     runs-on: ubuntu-latest
     environment: preview
     strategy:
