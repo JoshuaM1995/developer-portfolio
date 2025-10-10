@@ -11,7 +11,7 @@ const inter = Inter({ subsets: ["latin"] });
 
 export const metadata = {
   title: {
-    default: "Joshua McNabb - Full-Stack Software Developer",
+    default: "Joshua McNabb - Senior Full-Stack Developer ",
   },
   description:
     "Experienced Full-Stack Software Developer specializing in React, Next.js, TypeScript, and Node.js. Based in Calgary, Alberta. Available for freelance projects and full-time opportunities.",
