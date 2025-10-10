@@ -76,7 +76,6 @@ export async function POST(request) {
       );
     }
 
-    console.log("Email sent successfully:", data.id);
     return NextResponse.json(
       {
         success: true,

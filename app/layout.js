@@ -23,7 +23,7 @@ export const viewport = {
 };
 
 export default function RootLayout({ children }) {
-  console.log("RootLayout", { gtmId: process.env.NEXT_PUBLIC_GTM });
+  console.log("RootLayout 2", { gtmId: process.env.NEXT_PUBLIC_GTM });
 
   return (
     <html lang="en">
