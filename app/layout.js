@@ -54,7 +54,9 @@ export const metadata = {
     siteName: "Joshua McNabb Portfolio",
     images: [
       {
-        url: `${process.env.NEXT_PUBLIC_SITE_URL || 'https://joshuamcnabb.ca'}/og-image.jpg`,
+        url: `${
+          process.env.NEXT_PUBLIC_SITE_URL || "https://joshuamcnabb.ca"
+        }/og-image.png`,
         width: 1200,
         height: 630,
         alt: "Joshua McNabb - Software Developer",
