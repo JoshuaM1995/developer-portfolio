@@ -41,6 +41,7 @@ env:
   secret:
     - EMAIL_ADDRESS
     - RESEND_API_KEY
+    - NEXT_PUBLIC_GTM
   clear:
     REDIS_HOST: portfolio-redis
     REDIS_PORT: 6379
