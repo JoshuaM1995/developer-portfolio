@@ -23,6 +23,8 @@ export const viewport = {
 };
 
 export default function RootLayout({ children }) {
+  console.log("RootLayout", { gtmId: process.env.NEXT_PUBLIC_GTM });
+
   return (
     <html lang="en">
       <body className={inter.className}>
