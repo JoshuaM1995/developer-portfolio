@@ -1,7 +1,10 @@
+import { NextConfig } from "next";
 import path from "path";
 
-module.exports = {
+const nextConfig: NextConfig = {
   sassOptions: {
     includePaths: [path.join(__dirname, "styles")],
   },
 };
+
+export default nextConfig;
