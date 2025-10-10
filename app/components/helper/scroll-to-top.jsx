@@ -2,25 +2,36 @@
 
 import { useEffect, useState } from "react";
 import { FaArrowUp } from "react-icons/fa6";
+import useReducedMotion from "./use-reduced-motion";
 
-const DEFAULT_BTN_CLS =
-  "fixed bottom-8 right-6 z-50 flex items-center justify-center rounded-full bg-gradient-to-r from-pink-500 to-violet-600 min-h-[44px] min-w-[44px] p-3 hover:text-xl transition-all duration-500 ease-out transform";
+const getButtonClasses = (prefersReducedMotion) => {
+  const baseClasses =
+    "fixed bottom-8 right-6 z-50 flex items-center justify-center rounded-full bg-gradient-to-r from-pink-500 to-violet-600 min-h-[44px] min-w-[44px] p-3";
+  const animationClasses = prefersReducedMotion
+    ? ""
+    : "hover:text-xl transition-all duration-500 ease-out transform";
+  return baseClasses + " " + animationClasses;
+};
 const SCROLL_THRESHOLD = 50;
 
 const ScrollToTop = () => {
+  const { prefersReducedMotion } = useReducedMotion();
   const [btnCls, setBtnCls] = useState(
-    DEFAULT_BTN_CLS + " translate-y-4 opacity-0 pointer-events-none"
+    getButtonClasses(prefersReducedMotion) +
+      " translate-y-4 opacity-0 pointer-events-none"
   );
 
   useEffect(() => {
     const handleScroll = () => {
       if (window.scrollY > SCROLL_THRESHOLD) {
         setBtnCls(
-          DEFAULT_BTN_CLS + " translate-y-0 opacity-100 pointer-events-auto"
+          getButtonClasses(prefersReducedMotion) +
+            " translate-y-0 opacity-100 pointer-events-auto"
         );
       } else {
         setBtnCls(
-          DEFAULT_BTN_CLS + " translate-y-4 opacity-0 pointer-events-none"
+          getButtonClasses(prefersReducedMotion) +
+            " translate-y-4 opacity-0 pointer-events-none"
         );
       }
     };
@@ -34,7 +45,11 @@ const ScrollToTop = () => {
     };
   }, []);
 
-  const onClickBtn = () => window.scrollTo({ top: 0, behavior: "smooth" });
+  const onClickBtn = () =>
+    window.scrollTo({
+      top: 0,
+      behavior: prefersReducedMotion ? "auto" : "smooth",
+    });
 
   return (
     <button

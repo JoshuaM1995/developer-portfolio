@@ -4,6 +4,7 @@ import { skillsData } from "@/utils/data/skills";
 import { skillsImage } from "@/utils/skill-image";
 import Image from "next/image";
 import Marquee from "react-fast-marquee";
+import { FadeInUp } from "../../helper/animation-wrapper";
 
 function Skills() {
   return (
@@ -19,20 +20,22 @@ function Skills() {
         </div>
       </div>
 
-      <div className="flex justify-center my-5 lg:py-8">
-        <div className="flex  items-center">
-          <span className="w-24 h-[2px] bg-[#1a1443]"></span>
-          <h2 className="bg-[#1a1443] w-fit text-white p-2 px-5 text-xl rounded-md">
-            Technical Skills & Expertise
-          </h2>
-          <span className="w-24 h-[2px] bg-[#1a1443]"></span>
+      <FadeInUp>
+        <div className="flex justify-center my-5 lg:py-8">
+          <div className="flex  items-center">
+            <span className="w-24 h-[2px] bg-[#1a1443]"></span>
+            <span className="bg-[#1a1443] w-fit text-white p-2 px-5 text-xl rounded-md">
+              Skills
+            </span>
+            <span className="w-24 h-[2px] bg-[#1a1443]"></span>
+          </div>
         </div>
-      </div>
+      </FadeInUp>
 
       <div className="w-full my-12">
         <Marquee
           gradient={false}
-          speed={80}
+          speed={60}
           pauseOnHover={true}
           pauseOnClick={true}
           delay={0}
@@ -41,10 +44,10 @@ function Skills() {
         >
           {skillsData.map((skill, id) => (
             <div
-              className="w-36 min-w-fit h-fit flex flex-col items-center justify-center transition-all duration-500 m-3 sm:m-5 rounded-lg group relative hover:scale-[1.15] cursor-pointer"
+              className="w-36 min-w-fit h-fit flex flex-col items-center justify-center transition-all duration-300 m-3 sm:m-5 rounded-lg group relative hover:scale-[1.1] cursor-pointer"
               key={id}
             >
-              <div className="h-full w-full rounded-lg border border-[#1f223c] bg-[#11152c] shadow-none shadow-gray-50 group-hover:border-violet-500 transition-all duration-500">
+              <div className="h-full w-full rounded-lg border border-[#1f223c] bg-[#11152c] shadow-none shadow-gray-50 group-hover:border-violet-500 transition-all duration-300">
                 <div className="flex -translate-y-[1px] justify-center">
                   <div className="w-3/4">
                     <div className="h-[1px] w-full bg-gradient-to-r from-transparent via-violet-500 to-transparent" />
