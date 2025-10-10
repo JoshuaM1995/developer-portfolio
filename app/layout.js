@@ -10,9 +10,60 @@ import "./css/globals.scss";
 const inter = Inter({ subsets: ["latin"] });
 
 export const metadata = {
-  title: "Joshua McNabb - Software Developer",
+  title: {
+    default: "Joshua McNabb - Full-Stack Software Developer",
+  },
   description:
-    "This is the portfolio of Joshua McNabb. I am a full stack developer and a self taught developer. I love to learn new things and I am always open to collaborating with others. I am a quick learner and I am always looking for new challenges.",
+    "Experienced Full-Stack Software Developer specializing in React, Next.js, TypeScript, and Node.js. Based in Calgary, Alberta. Available for freelance projects and full-time opportunities.",
+  keywords: [
+    "Joshua McNabb",
+    "Software Developer",
+    "Full-Stack Developer",
+    "React Developer",
+    "Next.js Developer",
+    "TypeScript Developer",
+    "Calgary Developer",
+    "Alberta Developer",
+    "Freelance Developer",
+    "Web Development",
+    "Mobile Development",
+    "Node.js Developer",
+    "PostgreSQL Developer",
+  ],
+  authors: [{ name: "Joshua McNabb" }],
+  creator: "Joshua McNabb",
+  publisher: "Joshua McNabb",
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      "max-video-preview": -1,
+      "max-image-preview": "large",
+      "max-snippet": -1,
+    },
+  },
+  openGraph: {
+    type: "website",
+    locale: "en_CA",
+    url: "https://joshuamcnabb.ca",
+    title: "Joshua McNabb - Full-Stack Software Developer",
+    description:
+      "Experienced Full-Stack Software Developer specializing in React, Next.js, TypeScript, and Node.js. Based in Calgary, Alberta.",
+    siteName: "Joshua McNabb Portfolio",
+    images: [
+      {
+        url: "/og-image.jpg",
+        width: 1200,
+        height: 630,
+        alt: "Joshua McNabb - Software Developer",
+      },
+    ],
+  },
+  alternates: {
+    canonical: "https://joshuamcnabb.ca",
+  },
 };
 
 export const viewport = {
