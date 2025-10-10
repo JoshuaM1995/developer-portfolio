@@ -1,13 +1,38 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 import ClientMotion from "./client-motion";
 import useReducedMotion from "./use-reduced-motion";
+
+// Custom hook to check if element is in viewport on mount
+const useInViewportOnMount = () => {
+  const [isInViewport, setIsInViewport] = useState(false);
+  const ref = useRef(null);
+
+  useEffect(() => {
+    const checkInViewport = () => {
+      if (ref.current) {
+        const rect = ref.current.getBoundingClientRect();
+        const isVisible = rect.top < window.innerHeight && rect.bottom > 0;
+        setIsInViewport(isVisible);
+      }
+    };
+
+    // Check immediately and after a short delay to ensure DOM is ready
+    checkInViewport();
+    const timeoutId = setTimeout(checkInViewport, 100);
+
+    return () => clearTimeout(timeoutId);
+  }, []);
+
+  return { ref, isInViewport };
+};
 
 const AnimationContainer = ({ children, className = "", ...props }) => {
   const [isMobile, setIsMobile] = useState(false);
   const [isMounted, setIsMounted] = useState(false);
   const { prefersReducedMotion } = useReducedMotion();
+  const { ref, isInViewport } = useInViewportOnMount();
 
   useEffect(() => {
     setIsMounted(true);
@@ -34,8 +59,10 @@ const AnimationContainer = ({ children, className = "", ...props }) => {
   // Only use motion.div after client-side hydration
   return (
     <ClientMotion
+      ref={ref}
       className={className}
       initial="hidden"
+      animate={isInViewport ? "visible" : "hidden"}
       whileInView="visible"
       viewport={{ once: true, amount: 0.2 }}
       transition={{
@@ -108,6 +135,7 @@ const FadeInUp = ({ children, className = "", delay = 0, ...props }) => {
   const [isMobile, setIsMobile] = useState(false);
   const [isMounted, setIsMounted] = useState(false);
   const { prefersReducedMotion } = useReducedMotion();
+  const { ref, isInViewport } = useInViewportOnMount();
 
   useEffect(() => {
     setIsMounted(true);
@@ -131,9 +159,11 @@ const FadeInUp = ({ children, className = "", delay = 0, ...props }) => {
 
   return (
     <ClientMotion
+      ref={ref}
       className={className}
       variants={fadeInUp}
       initial="hidden"
+      animate={isInViewport ? "visible" : "hidden"}
       whileInView="visible"
       viewport={{ once: true, amount: 0.3 }}
       transition={{
@@ -152,6 +182,7 @@ const FadeInLeft = ({ children, className = "", delay = 0, ...props }) => {
   const [isMobile, setIsMobile] = useState(false);
   const [isMounted, setIsMounted] = useState(false);
   const { prefersReducedMotion } = useReducedMotion();
+  const { ref, isInViewport } = useInViewportOnMount();
 
   useEffect(() => {
     setIsMounted(true);
@@ -175,9 +206,11 @@ const FadeInLeft = ({ children, className = "", delay = 0, ...props }) => {
 
   return (
     <ClientMotion
+      ref={ref}
       className={className}
       variants={fadeInLeft}
       initial="hidden"
+      animate={isInViewport ? "visible" : "hidden"}
       whileInView="visible"
       viewport={{ once: true, amount: 0.3 }}
       transition={{
@@ -196,6 +229,7 @@ const FadeInRight = ({ children, className = "", delay = 0, ...props }) => {
   const [isMobile, setIsMobile] = useState(false);
   const [isMounted, setIsMounted] = useState(false);
   const { prefersReducedMotion } = useReducedMotion();
+  const { ref, isInViewport } = useInViewportOnMount();
 
   useEffect(() => {
     setIsMounted(true);
@@ -219,9 +253,11 @@ const FadeInRight = ({ children, className = "", delay = 0, ...props }) => {
 
   return (
     <ClientMotion
+      ref={ref}
       className={className}
       variants={fadeInRight}
       initial="hidden"
+      animate={isInViewport ? "visible" : "hidden"}
       whileInView="visible"
       viewport={{ once: true, amount: 0.3 }}
       transition={{
@@ -240,6 +276,7 @@ const FadeInDown = ({ children, className = "", delay = 0, ...props }) => {
   const [isMobile, setIsMobile] = useState(false);
   const [isMounted, setIsMounted] = useState(false);
   const { prefersReducedMotion } = useReducedMotion();
+  const { ref, isInViewport } = useInViewportOnMount();
 
   useEffect(() => {
     setIsMounted(true);
@@ -263,9 +300,11 @@ const FadeInDown = ({ children, className = "", delay = 0, ...props }) => {
 
   return (
     <ClientMotion
+      ref={ref}
       className={className}
       variants={fadeInDown}
       initial="hidden"
+      animate={isInViewport ? "visible" : "hidden"}
       whileInView="visible"
       viewport={{ once: true, amount: 0.3 }}
       transition={{
@@ -284,6 +323,7 @@ const ScaleIn = ({ children, className = "", delay = 0, ...props }) => {
   const [isMobile, setIsMobile] = useState(false);
   const [isMounted, setIsMounted] = useState(false);
   const { prefersReducedMotion } = useReducedMotion();
+  const { ref, isInViewport } = useInViewportOnMount();
 
   useEffect(() => {
     setIsMounted(true);
@@ -307,9 +347,11 @@ const ScaleIn = ({ children, className = "", delay = 0, ...props }) => {
 
   return (
     <ClientMotion
+      ref={ref}
       className={className}
       variants={scaleIn}
       initial="hidden"
+      animate={isInViewport ? "visible" : "hidden"}
       whileInView="visible"
       viewport={{ once: true, amount: 0.3 }}
       transition={{
