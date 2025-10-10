@@ -109,9 +109,9 @@ function Navbar() {
     <>
       <div className="h-[76px]" />
       <nav
-        className={`transition-all duration-300 z-[65] fixed top-0 left-0 right-0 ${
+        className={`transition-all duration-500 ease-out z-[65] fixed top-0 left-0 right-0 ${
           isSticky
-            ? "bg-[#0d1224]/95 backdrop-blur-md shadow-lg"
+            ? "bg-gradient-to-r from-[#0d1224]/85 via-[#0d1224]/90 to-[#0d1224]/85 backdrop-blur-xl shadow-2xl shadow-black/20"
             : "bg-transparent"
         }`}
       >
