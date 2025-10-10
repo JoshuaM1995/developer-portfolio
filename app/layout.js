@@ -14,7 +14,7 @@ export const metadata = {
     default: "Joshua McNabb - Senior Full-Stack Developer ",
   },
   description:
-    "Experienced Full-Stack Software Developer specializing in React, Next.js, TypeScript, and Node.js. Based in Calgary, Alberta. Available for freelance projects and full-time opportunities.",
+    "Senior Full-Stack Developer | React, Next.js, TypeScript Expert | Calgary, Alberta | Available for freelance & full-time opportunities | 7+ years experience",
   keywords: [
     "Joshua McNabb",
     "Software Developer",
@@ -66,6 +66,22 @@ export const metadata = {
   alternates: {
     canonical: process.env.NEXT_PUBLIC_SITE_URL || "https://joshuamcnabb.ca",
   },
+  twitter: {
+    card: "summary_large_image",
+    title: "Joshua McNabb - Senior Full-Stack Developer",
+    description:
+      "Experienced Full-Stack Software Developer specializing in React, Next.js, TypeScript, and Node.js. Based in Calgary, Alberta.",
+    images: [
+      `${
+        process.env.NEXT_PUBLIC_SITE_URL || "https://joshuamcnabb.ca"
+      }/og-image.png`,
+    ],
+  },
+  icons: {
+    icon: "/favicon.ico",
+    shortcut: "/favicon.ico",
+    apple: "/apple-touch-icon.png",
+  },
 };
 
 export const viewport = {
@@ -78,6 +94,47 @@ export const viewport = {
 export default function RootLayout({ children }) {
   return (
     <html lang="en">
+      <head>
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify({
+              "@context": "https://schema.org",
+              "@type": "Person",
+              name: "Joshua McNabb",
+              jobTitle: "Senior Full-Stack Developer",
+              description:
+                "Experienced Full-Stack Software Developer specializing in React, Next.js, TypeScript, and Node.js. Based in Calgary, Alberta.",
+              url:
+                process.env.NEXT_PUBLIC_SITE_URL || "https://joshuamcnabb.ca",
+              image: `${
+                process.env.NEXT_PUBLIC_SITE_URL || "https://joshuamcnabb.ca"
+              }/profile.jpeg`,
+              address: {
+                "@type": "PostalAddress",
+                addressLocality: "Calgary",
+                addressRegion: "Alberta",
+                addressCountry: "CA",
+              },
+              sameAs: [
+                "https://github.com/joshuamcnabb",
+                "https://linkedin.com/in/joshuamcnabb",
+                "https://upwork.com/freelancers/joshuamcnabb",
+              ],
+              knowsAbout: [
+                "React",
+                "Next.js",
+                "TypeScript",
+                "Node.js",
+                "PostgreSQL",
+                "Docker",
+                "Web Development",
+                "Mobile Development",
+              ],
+            }),
+          }}
+        />
+      </head>
       <body className={inter.className}>
         <ToastContainer
           toastStyle={{

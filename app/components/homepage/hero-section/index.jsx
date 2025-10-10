@@ -16,7 +16,7 @@ function HeroSection() {
     >
       <Image
         src="/hero.svg"
-        alt="Hero"
+        alt="Joshua McNabb - Senior Full-Stack Developer Portfolio Hero Section"
         width={1572}
         height={795}
         className="absolute -top-[98px] -z-10"
@@ -27,12 +27,10 @@ function HeroSection() {
       <div className="grid grid-cols-1 items-start lg:grid-cols-2 lg:gap-12 gap-y-8">
         <div className="order-2 lg:order-1 flex flex-col items-start justify-center p-2 pb-20 md:pb-10 lg:pt-10">
           <h1 className="text-3xl font-bold leading-10 text-white md:font-extrabold lg:text-[2.6rem] lg:leading-[3.5rem]">
-            Hello, <br />I am{" "}
-            <span className=" text-pink-500">{personalData.name}</span>
-            {"."}
+            <span className="text-pink-500">{personalData.name}</span> -
+            <span className="text-[#16f2b3]"> Senior Full-Stack Developer</span>
             <br />
-            {` I'm a Full-Stack `}
-            <span className=" text-[#16f2b3]">{personalData.designation}</span>.
+            Available for Freelance & Full-Time Opportunities
           </h1>
 
           <div className="my-12 flex items-center gap-5">

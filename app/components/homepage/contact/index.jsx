@@ -20,6 +20,9 @@ function ContactSection() {
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-16 items-center">
         <ContactForm />
         <div className="lg:w-3/4 ">
+          <h2 className="text-2xl font-bold mb-6 text-[#16f2b3]">
+            Get In Touch
+          </h2>
           <div className="flex flex-col gap-5 lg:gap-9">
             <a
               href={`mailto:${personalData.email}?subject=Contact (Portfolio)`}
