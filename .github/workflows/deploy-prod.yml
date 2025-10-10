@@ -4,6 +4,7 @@ env:
   EMAIL_ADDRESS: ${{ vars.EMAIL_ADDRESS }}
   RESEND_API_KEY: ${{ secrets.RESEND_API_KEY }}
   GMAIL_PASSKEY: ${{ secrets.GMAIL_PASSKEY }}
+  NEXT_PUBLIC_GTM: ${{ vars.NEXT_PUBLIC_GTM }}
 
 on:
   push:

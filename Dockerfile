@@ -3,6 +3,9 @@ WORKDIR /app
 RUN npm i -g pnpm
 RUN npm i -g next
 
+ARG NEXT_PUBLIC_GTM
+ENV NEXT_PUBLIC_GTM=$NEXT_PUBLIC_GTM
+
 COPY package*.json ./
 RUN pnpm install
 

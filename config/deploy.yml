@@ -41,10 +41,10 @@ env:
   secret:
     - EMAIL_ADDRESS
     - RESEND_API_KEY
-    - NEXT_PUBLIC_GTM
   clear:
     REDIS_HOST: portfolio-redis
     REDIS_PORT: 6379
+    NEXT_PUBLIC_GTM: $NEXT_PUBLIC_GTM
 
 ssh:
   user: root
