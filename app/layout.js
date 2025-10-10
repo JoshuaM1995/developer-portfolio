@@ -1,5 +1,3 @@
-"use client";
-
 import { GoogleTagManager } from "@next/third-parties/google";
 import { Inter } from "next/font/google";
 import { ToastContainer } from "react-toastify";
@@ -7,6 +5,7 @@ import "react-toastify/dist/ReactToastify.css";
 import Footer from "./components/footer";
 import ScrollToTop from "./components/helper/scroll-to-top";
 import Navbar from "./components/navbar";
+import GTMLogger from "./components/gtm-logger";
 import "./css/card.scss";
 import "./css/globals.scss";
 const inter = Inter({ subsets: ["latin"] });
@@ -25,11 +24,10 @@ export const viewport = {
 };
 
 export default function RootLayout({ children }) {
-  console.log("RootLayout 2", { gtmId: process.env.NEXT_PUBLIC_GTM });
-
   return (
     <html lang="en">
       <body className={inter.className}>
+        <GTMLogger />
         <ToastContainer
           toastStyle={{
             color: "#E4E6EA",
