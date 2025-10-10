@@ -14,7 +14,7 @@ export const metadata = {
     default: "Joshua McNabb - Senior Full-Stack Developer ",
   },
   description:
-    "Senior Full-Stack Developer | React, Next.js, TypeScript Expert | Calgary, Alberta | Available for freelance & full-time opportunities | 7+ years experience",
+    "Senior Full-Stack Developer | React, Next.js, Node.js, Nest.js, TypeScript, PostgreSQL, Docker | Calgary, Alberta",
   keywords: [
     "Joshua McNabb",
     "Software Developer",
