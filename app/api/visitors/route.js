@@ -60,7 +60,6 @@ export async function POST(request) {
 
     if (isNewVisitor) {
       await redis.incr(countKey);
-      await redis.expire(ipKey, 60 * 60 * 24 * 30);
     }
 
     const totalCount = await redis.get(countKey);

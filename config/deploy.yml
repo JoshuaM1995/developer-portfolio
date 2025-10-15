@@ -89,7 +89,7 @@ accessories:
     image: redis:8.2.2-alpine
     host: 5.78.158.3
     port: 6379
-    cmd: redis-server --appendonly yes --port 6379
+    cmd: redis-server --appendonly yes --save 900 1 --save 300 10 --save 60 10000 --port 6379
     directories:
       - data:/data
     options:
