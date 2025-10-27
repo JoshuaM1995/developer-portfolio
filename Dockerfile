@@ -1,4 +1,4 @@
-FROM node:24 AS base
+FROM node:25 AS base
 WORKDIR /app
 RUN npm i -g pnpm
 RUN npm i -g next
@@ -14,7 +14,7 @@ COPY . .
 
 RUN pnpm build
 
-FROM node:24.9-alpine3.21 AS release
+FROM node:25.0-alpine3.21 AS release
 WORKDIR /app
 RUN npm i -g pnpm
 
