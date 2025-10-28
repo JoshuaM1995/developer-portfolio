@@ -2,6 +2,9 @@ import { NextConfig } from "next";
 import path from "path";
 
 const nextConfig: NextConfig = {
+  env: {
+    CSS_TRANSFORMER_WASM: '0',
+  },
   sassOptions: {
     includePaths: [path.join(__dirname, "styles")],
   },
@@ -22,6 +25,7 @@ const nextConfig: NextConfig = {
       "react-toastify",
     ],
   },
+  turbopack: {},
   modularizeImports: {
     "react-icons": {
       transform: "react-icons/{{member}}",

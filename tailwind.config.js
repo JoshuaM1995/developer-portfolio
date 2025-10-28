@@ -1,6 +1,6 @@
-import { defineConfig } from '@tailwindcss/postcss'
+import tailwindcss from '@tailwindcss/postcss'
 
-export default defineConfig({
+export default tailwindcss({
   content: [
     "./pages/**/*.{js,ts,jsx,tsx,mdx}",
     "./components/**/*.{js,ts,jsx,tsx,mdx}",
