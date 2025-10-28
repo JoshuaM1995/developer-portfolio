@@ -25,7 +25,7 @@ runs:
       env:
         LHCI_SERVER_TOKEN: ${{ inputs.lhci_server_token }}
         USER_AGENT: "GitHub-Actions-Lighthouse-CI/1.0"
-        GITHUB_TOKEN: ${{ github.token }}
+        LHCI_GITHUB_APP_TOKEN: ${{ secrets.LHCI_GITHUB_APP_TOKEN }}
       run: |
         pnpm install -g @lhci/cli@0.15.1
         lhci autorun --collect.url=${{ inputs.url }}
