@@ -11,6 +11,8 @@ runs:
   steps:
     - name: Run Lighthouse CI
       shell: bash
+      env:
+        LHCI_GITHUB_APP_TOKEN: ${{ secrets.LHCI_GITHUB_APP_TOKEN }}
       run: |
         pnpm install -g @lhci/cli@0.15.1
         lhci autorun --collect.url=${{ inputs.url }}
