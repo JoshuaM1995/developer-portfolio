@@ -14,6 +14,8 @@ runs:
   steps:
     - name: Debug User-Agent
       shell: bash
+      env:
+        USER_AGENT: "GitHub-Actions-Lighthouse-CI/1.0"
       run: |
         echo "User-Agent: $USER_AGENT"
         curl -H "User-Agent: $USER_AGENT" -I https://lighthouse.mediahaven.cloud
@@ -23,6 +25,7 @@ runs:
       env:
         LHCI_SERVER_TOKEN: ${{ inputs.lhci_server_token }}
         USER_AGENT: "GitHub-Actions-Lighthouse-CI/1.0"
+        GITHUB_TOKEN: ${{ github.token }}
       run: |
         pnpm install -g @lhci/cli@0.15.1
         lhci autorun --collect.url=${{ inputs.url }}
