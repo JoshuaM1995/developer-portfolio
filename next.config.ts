@@ -11,9 +11,19 @@ const nextConfig: NextConfig = {
   },
   compress: true,
   poweredByHeader: false,
-  productionBrowserSourceMaps: true,
+  productionBrowserSourceMaps: false,
   experimental: {
-    optimizePackageImports: ["framer-motion", "lottie-react", "react-icons"],
+    optimizePackageImports: [
+      "motion",
+      "lottie-react",
+      "react-icons",
+      "react-toastify",
+    ],
+  },
+  modularizeImports: {
+    "react-icons": {
+      transform: "react-icons/{{member}}",
+    },
   },
   async headers() {
     return [

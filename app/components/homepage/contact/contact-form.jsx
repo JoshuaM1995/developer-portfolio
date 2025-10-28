@@ -2,7 +2,6 @@
 "use client";
 
 import { isValidEmail } from "@/utils/check-email";
-import axios from "axios";
 import { useState } from "react";
 import { TbMailForward } from "react-icons/tb";
 import { toast } from "react-toastify";
@@ -37,7 +36,19 @@ function ContactForm() {
     try {
       setIsLoading(true);
 
-      await axios.post("/api/contact", userInput);
+      const response = await fetch("/api/contact", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify(userInput),
+      });
+
+      const data = await response.json();
+
+      if (!response.ok) {
+        throw new Error(data.message || "Failed to send message");
+      }
 
       toast.success("Message sent successfully!");
       setUserInput({
@@ -46,7 +57,7 @@ function ContactForm() {
         message: "",
       });
     } catch (error) {
-      toast.error(error?.response?.data?.message || "Failed to send message");
+      toast.error(error.message || "Failed to send message");
     } finally {
       setIsLoading(false);
     }
