@@ -37,8 +37,28 @@ jobs:
       - name: Install dependencies
         run: pnpm install
 
+      - name: Restore cached Next.js build
+        id: cache-nextjs-restore
+        uses: actions/cache/restore@v4
+        with:
+          path: |
+            ~/.npm
+            ${{ github.workspace }}/.next/cache
+          key: ${{ runner.os }}-nextjs-${{ hashFiles('**/pnpm-lock.yaml') }}-${{ hashFiles('**/*.js', '**/*.jsx', '**/*.ts', '**/*.tsx', '**/*.css', '**/*.scss', '**/*.json', 'next.config.*', 'tailwind.config.*', 'postcss.config.*', 'tsconfig.json') }}
+          restore-keys: |
+            ${{ runner.os }}-nextjs-${{ hashFiles('**/pnpm-lock.yaml') }}-
+
       - name: Build
         run: pnpm build
+
+      - name: Save Next.js build cache
+        id: cache-nextjs-save
+        uses: actions/cache/save@v4
+        with:
+          path: |
+            ~/.npm
+            ${{ github.workspace }}/.next/cache
+          key: ${{ steps.cache-nextjs-restore.outputs.cache-primary-key }}
 
       - name: Upload build artifacts
         uses: actions/upload-artifact@v4
