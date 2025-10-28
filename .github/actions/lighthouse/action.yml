@@ -1,0 +1,25 @@
+name: "Lighthouse CI"
+description: "Run Lighthouse CI with temporary public storage"
+
+inputs:
+  url:
+    description: "URL to run Lighthouse against"
+    required: true
+  lhci_github_app_token:
+    description: "GitHub App token for LHCI"
+    required: true
+
+runs:
+  using: "composite"
+  steps:
+    - name: Wait for site to stabilize
+      shell: bash
+      run: sleep 10 # Brief delay to allow Kamal deployment to fully stabilize before Lighthouse audit
+
+    - name: Run Lighthouse CI
+      shell: bash
+      env:
+        LHCI_GITHUB_APP_TOKEN: ${{ inputs.lhci_github_app_token }}
+      run: |
+        pnpm install -g @lhci/cli@0.15.1
+        lhci autorun --collect.url=${{ inputs.url }}

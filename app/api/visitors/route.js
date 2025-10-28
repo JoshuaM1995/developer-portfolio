@@ -75,7 +75,6 @@ export async function POST(request) {
     } catch (writeError) {
       // If write fails due to read-only, try to get current count
       if (writeError.message.includes("READONLY")) {
-        console.warn("Error writing (readonly)", writeError.message);
         const totalCount = await redis.get(countKey);
         return NextResponse.json({
           success: true,
@@ -87,7 +86,6 @@ export async function POST(request) {
       throw writeError;
     }
   } catch (error) {
-    console.error("Redis error:", error);
     return NextResponse.json(
       {
         success: false,
@@ -114,7 +112,6 @@ export async function GET() {
       count: parseInt(count || "0"),
     });
   } catch (error) {
-    console.error("Redis error:", error);
     return NextResponse.json(
       {
         success: false,

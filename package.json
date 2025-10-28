@@ -6,15 +6,15 @@
   "scripts": {
     "dev": "next dev",
     "build": "next build",
+    "build:analyze": "ANALYZE=true next build",
     "start": "next start",
     "lint": "next lint",
-    "services:start": "docker compose up -d"
+    "services:start": "docker compose up -d",
+    "lighthouse:analyze:preview": "lhci autorun --collect.url=https://preview.joshuamcnabb.ca",
+    "lighthouse:analyze:production": "lhci autorun --collect.url=https://joshuamcnabb.ca"
   },
   "dependencies": {
-    "@emailjs/browser": "^4.3.1",
-    "@next/third-parties": "15.5.5",
     "@tailwindcss/postcss": "^4.1.16",
-    "axios": "^1.6.8",
     "ioredis": "^5.8.1",
     "lottie-react": "^2.4.1",
     "motion": "^12.23.24",
@@ -22,7 +22,6 @@
     "react": "^19.2.0",
     "react-dom": "^19.2.0",
     "react-fast-marquee": "^1.6.2",
-    "react-google-recaptcha": "^3.1.0",
     "react-icons": "^5.5.0",
     "react-toastify": "^11.0.5",
     "resend": "^6.1.3",

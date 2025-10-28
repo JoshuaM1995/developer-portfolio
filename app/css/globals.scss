@@ -34,6 +34,23 @@ body {
   background-color: #0d1224;
 }
 
+[data-framer-component-type],
+[class*="motion-"],
+.animate {
+  will-change: transform, opacity;
+  transform: translateZ(0);
+  backface-visibility: hidden;
+  -webkit-font-smoothing: subpixel-antialiased;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  [data-framer-component-type],
+  [class*="motion-"],
+  .animate {
+    will-change: transform, opacity;
+  }
+}
+
 #sticky-card-1 {
   --index: 1;
 }

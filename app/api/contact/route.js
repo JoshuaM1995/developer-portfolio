@@ -21,7 +21,6 @@ const generateEmailTemplate = (name, email, userMessage) => `
 export async function POST(request) {
   try {
     if (!process.env.RESEND_API_KEY) {
-      console.error("RESEND_API_KEY is not set");
       return NextResponse.json(
         {
           success: false,
@@ -32,7 +31,6 @@ export async function POST(request) {
     }
 
     if (!process.env.EMAIL_ADDRESS) {
-      console.error("EMAIL_ADDRESS is not set");
       return NextResponse.json(
         {
           success: false,
@@ -65,7 +63,6 @@ export async function POST(request) {
     });
 
     if (error) {
-      console.error("Resend error:", error);
       return NextResponse.json(
         {
           success: false,
@@ -76,7 +73,6 @@ export async function POST(request) {
       );
     }
 
-    console.log("Email sent successfully:", data.id);
     return NextResponse.json(
       {
         success: true,
@@ -85,7 +81,6 @@ export async function POST(request) {
       { status: 200 }
     );
   } catch (error) {
-    console.error("API Error:", error);
     return NextResponse.json(
       {
         success: false,
