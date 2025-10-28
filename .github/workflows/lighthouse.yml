@@ -40,9 +40,15 @@ jobs:
           name: build-artifacts
           path: .next/
 
+      - name: Debug User-Agent
+        run: |
+          echo "User-Agent: $USER_AGENT"
+          curl -H "User-Agent: $USER_AGENT" -I https://lighthouse.mediahaven.cloud
+
       - name: Run Lighthouse CI
         env:
           LHCI_SERVER_TOKEN: ${{ secrets.LHCI_SERVER_TOKEN }}
+          USER_AGENT: "GitHub-Actions-Lighthouse-CI/1.0"
         run: |
           pnpm install -g @lhci/cli@0.15.1
           lhci autorun --collect.url=${{ inputs.url }}
