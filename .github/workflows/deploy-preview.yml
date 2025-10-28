@@ -60,13 +60,6 @@ jobs:
             ${{ github.workspace }}/.next/cache
           key: ${{ steps.cache-nextjs-restore.outputs.cache-primary-key }}
 
-      - name: Upload build artifacts
-        uses: actions/upload-artifact@v4
-        with:
-          name: build-artifacts
-          path: .next/
-          retention-days: 7
-
   lint:
     runs-on: ubuntu-latest
     steps:
