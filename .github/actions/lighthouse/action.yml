@@ -1,35 +1,16 @@
 name: "Lighthouse CI"
-description: "Run Lighthouse CI with build artifacts"
+description: "Run Lighthouse CI with temporary public storage"
 
 inputs:
   url:
     description: "URL to run Lighthouse against"
     required: true
-  lhci_server_token:
-    description: "Lighthouse CI server token"
-    required: true
-  lhci_github_app_token:
-    description: "Lighthouse CI GitHub App token"
-    required: true
 
 runs:
   using: "composite"
   steps:
-    - name: Debug User-Agent and Server Connectivity
+    - name: Run Lighthouse CI
       shell: bash
-      env:
-        USER_AGENT: "GitHub-Actions-Lighthouse-CI/1.0"
-      run: |
-        echo "User-Agent: $USER_AGENT"
-        echo "Testing server connectivity..."
-        curl -H "User-Agent: $USER_AGENT" -H "Accept: application/json" -I https://lighthouse.mediahaven.cloud || echo "Server connectivity test failed"
-
-    - name: Run Lighthouse CI with Retry Logic
-      shell: bash
-      env:
-        LHCI_SERVER_TOKEN: ${{ inputs.lhci_server_token }}
-        USER_AGENT: "GitHub-Actions-Lighthouse-CI/1.0"
-        LHCI_GITHUB_APP_TOKEN: ${{ inputs.lhci_github_app_token }}
       run: |
         pnpm install -g @lhci/cli@0.15.1
         lhci autorun --collect.url=${{ inputs.url }}

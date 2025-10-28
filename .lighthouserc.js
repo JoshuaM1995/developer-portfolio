@@ -20,10 +20,7 @@ module.exports = {
       },
     },
     upload: {
-      target: "lhci",
-      serverBaseUrl: "https://lighthouse.mediahaven.cloud",
-      token: process.env.LHCI_SERVER_TOKEN,
-      githubAppToken: process.env.LHCI_GITHUB_APP_TOKEN,
+      target: "temporary-public-storage",
     },
   },
 };

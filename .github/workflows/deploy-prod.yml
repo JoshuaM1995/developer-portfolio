@@ -117,5 +117,3 @@ jobs:
         uses: ./.github/actions/lighthouse
         with:
           url: "http://joshuamcnabb.ca"
-          lhci_server_token: ${{ secrets.LHCI_SERVER_TOKEN }}
-          lhci_github_app_token: ${{ secrets.LHCI_GITHUB_APP_TOKEN }}
