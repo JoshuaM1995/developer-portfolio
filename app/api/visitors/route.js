@@ -56,19 +56,36 @@ export async function POST(request) {
     const ipKey = `visitor:ip:${clientIp}`;
     const countKey = "visitor:unique:count";
 
-    const isNewVisitor = await redis.sadd(ipKey, clientIp);
+    // Check if Redis is writable by testing a simple write operation
+    try {
+      await redis.ping();
+      const isNewVisitor = await redis.sadd(ipKey, clientIp);
 
-    if (isNewVisitor) {
-      await redis.incr(countKey);
+      if (isNewVisitor) {
+        await redis.incr(countKey);
+      }
+
+      const totalCount = await redis.get(countKey);
+
+      return NextResponse.json({
+        success: true,
+        count: parseInt(totalCount || "0"),
+        isNewVisitor: Boolean(isNewVisitor),
+      });
+    } catch (writeError) {
+      // If write fails due to read-only, try to get current count
+      if (writeError.message.includes("READONLY")) {
+        console.warn("Error writing (readonly)", writeError.message);
+        const totalCount = await redis.get(countKey);
+        return NextResponse.json({
+          success: true,
+          count: parseInt(totalCount || "0"),
+          isNewVisitor: false,
+          readOnly: true,
+        });
+      }
+      throw writeError;
     }
-
-    const totalCount = await redis.get(countKey);
-
-    return NextResponse.json({
-      success: true,
-      count: parseInt(totalCount || "0"),
-      isNewVisitor: Boolean(isNewVisitor),
-    });
   } catch (error) {
     console.error("Redis error:", error);
     return NextResponse.json(
