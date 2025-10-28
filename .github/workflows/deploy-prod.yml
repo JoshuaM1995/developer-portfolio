@@ -49,3 +49,11 @@ jobs:
         env:
           DOCKER_USERNAME: ${{ secrets.DOCKER_USERNAME }}
           DOCKER_PASSWORD: ${{ secrets.DOCKER_PASSWORD }}
+
+  lighthouse:
+    needs: [deploy]
+    uses: ./.github/workflows/lighthouse.yml
+    with:
+      url: "http://joshuamcnabb.ca"
+    secrets:
+      LHCI_SERVER_TOKEN: ${{ secrets.LHCI_SERVER_TOKEN }}
