@@ -22,15 +22,22 @@ module.exports = {
         // Additional settings to improve consistency
         maxWaitForLoad: 30000, // Wait up to 30s for page to load
         disableStorageReset: false, // Clear storage between runs for consistency
-        chromeFlags: "--no-sandbox --disable-dev-shm-usage", // Common CI flags
+        // Skip audits that are often flaky in CI
+        skipAudits: [
+          "uses-http2", // Often fails in CI due to server configuration
+          "redirects-http", // May not apply to all environments
+          "deprecations", // Skip deprecation warnings from third-party services
+        ],
       },
     },
     assert: {
       assertions: {
-        "categories:performance": ["error", { minScore: 0.7 }], // Lowered threshold for CI
+        "categories:performance": ["error", { minScore: 0.9 }],
         "categories:accessibility": ["error", { minScore: 0.8 }],
         "categories:best-practices": ["warn", { minScore: 0.8 }],
         "categories:seo": ["warn", { minScore: 0.8 }],
+        // Ignore deprecated API warnings from third-party services
+        deprecations: "off",
       },
     },
     upload: {

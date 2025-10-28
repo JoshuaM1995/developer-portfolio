@@ -9,10 +9,11 @@
     "build:analyze": "ANALYZE=true next build",
     "start": "next start",
     "lint": "next lint",
-    "services:start": "docker compose up -d"
+    "services:start": "docker compose up -d",
+    "lighthouse:analyze:preview": "lhci autorun --collect.url=https://preview.joshuamcnabb.ca",
+    "lighthouse:analyze:production": "lhci autorun --collect.url=https://joshuamcnabb.ca"
   },
   "dependencies": {
-    "@next/third-parties": "15.5.5",
     "@tailwindcss/postcss": "^4.1.16",
     "ioredis": "^5.8.1",
     "lottie-react": "^2.4.1",
