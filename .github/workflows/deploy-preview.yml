@@ -43,7 +43,7 @@ jobs:
         with:
           name: build-artifacts
           path: .next/
-          retention-days: 1
+          retention-days: 7
 
   lint:
     runs-on: ubuntu-latest
@@ -109,8 +109,27 @@ jobs:
 
   lighthouse:
     needs: [build, deploy]
-    uses: ./.github/workflows/lighthouse.yml
-    with:
-      url: "https://preview.joshuamcnabb.ca"
-    secrets:
-      LHCI_SERVER_TOKEN: ${{ secrets.LHCI_SERVER_TOKEN }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: pnpm/action-setup@v4
+        name: Install pnpm
+        with:
+          version: 10
+          run_install: false
+
+      - name: Install Node.js
+        uses: actions/setup-node@v6
+        with:
+          node-version: 24
+          cache: "pnpm"
+
+      - name: Install dependencies
+        run: pnpm install
+
+      - name: Run Lighthouse CI
+        uses: ./.github/actions/lighthouse
+        with:
+          url: "https://preview.joshuamcnabb.ca"
+          lhci_server_token: ${{ secrets.LHCI_SERVER_TOKEN }}
