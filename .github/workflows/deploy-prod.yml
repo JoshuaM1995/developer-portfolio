@@ -73,7 +73,7 @@ jobs:
           ssh-private-key: ${{ secrets.SSH_PRIVATE_KEY }}
 
       - uses: docker/setup-buildx-action@v3
-      - name: Build and deploy
+      - name: Deploy Production
         run: |
           kamal lock release
           kamal deploy
