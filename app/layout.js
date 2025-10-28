@@ -82,11 +82,6 @@ export const metadata = {
       }/og-image.png`,
     ],
   },
-  icons: {
-    icon: "/favicon.ico",
-    shortcut: "/favicon.ico",
-    apple: "/apple-touch-icon.png",
-  },
 };
 
 export const viewport = {
