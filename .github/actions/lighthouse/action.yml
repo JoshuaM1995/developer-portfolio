@@ -5,6 +5,9 @@ inputs:
   url:
     description: "URL to run Lighthouse against"
     required: true
+  lhci_github_app_token:
+    description: "GitHub App token for LHCI"
+    required: true
 
 runs:
   using: "composite"
@@ -12,7 +15,7 @@ runs:
     - name: Run Lighthouse CI
       shell: bash
       env:
-        LHCI_GITHUB_APP_TOKEN: ${{ secrets.LHCI_GITHUB_APP_TOKEN }}
+        LHCI_GITHUB_APP_TOKEN: ${{ inputs.lhci_github_app_token }}
       run: |
         pnpm install -g @lhci/cli@0.15.1
         lhci autorun --collect.url=${{ inputs.url }}
