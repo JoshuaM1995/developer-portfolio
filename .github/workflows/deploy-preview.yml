@@ -38,6 +38,13 @@ jobs:
       - name: Build
         run: pnpm build
 
+      - name: Upload build artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: build-artifacts
+          path: .next/
+          retention-days: 1
+
   lint:
     runs-on: ubuntu-latest
     steps:
@@ -101,7 +108,7 @@ jobs:
           DOCKER_PASSWORD: ${{ secrets.DOCKER_PASSWORD }}
 
   lighthouse:
-    needs: [deploy]
+    needs: [build, deploy]
     uses: ./.github/workflows/lighthouse.yml
     with:
       url: "https://preview.joshuamcnabb.ca"
