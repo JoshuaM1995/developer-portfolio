@@ -25,7 +25,6 @@ export const VisitorCounter = () => {
         const data = await response.json();
         setCount(data.count);
       } catch (err) {
-        console.error("Error tracking visitor:", err);
         setError(true);
       } finally {
         setLoading(false);
