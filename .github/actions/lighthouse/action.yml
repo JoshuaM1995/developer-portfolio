@@ -8,6 +8,9 @@ inputs:
   lhci_server_token:
     description: "Lighthouse CI server token"
     required: true
+  lhci_github_app_token:
+    description: "Lighthouse CI GitHub App token"
+    required: true
 
 runs:
   using: "composite"
@@ -25,7 +28,7 @@ runs:
       env:
         LHCI_SERVER_TOKEN: ${{ inputs.lhci_server_token }}
         USER_AGENT: "GitHub-Actions-Lighthouse-CI/1.0"
-        LHCI_GITHUB_APP_TOKEN: ${{ secrets.LHCI_GITHUB_APP_TOKEN }}
+        LHCI_GITHUB_APP_TOKEN: ${{ inputs.lhci_github_app_token }}
       run: |
         pnpm install -g @lhci/cli@0.15.1
         lhci autorun --collect.url=${{ inputs.url }}
