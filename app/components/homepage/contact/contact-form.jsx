@@ -44,13 +44,19 @@ function ContactForm() {
         body: JSON.stringify(userInput),
       });
 
-      const data = await response.json();
-
       if (!response.ok) {
-        throw new Error(data.message || "Failed to send message");
+        let errorMessage = "Failed to send message";
+        try {
+          const errorData = await response.json();
+          errorMessage = errorData.message || errorMessage;
+        } catch {
+          // If response is not JSON, use default error message
+        }
+        throw new Error(errorMessage);
       }
 
-      toast.success("Message sent successfully!");
+      const data = await response.json();
+      toast.success(data.message || "Message sent successfully!");
       setUserInput({
         name: "",
         email: "",
