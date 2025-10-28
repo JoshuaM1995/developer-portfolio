@@ -15,15 +15,16 @@ inputs:
 runs:
   using: "composite"
   steps:
-    - name: Debug User-Agent
+    - name: Debug User-Agent and Server Connectivity
       shell: bash
       env:
         USER_AGENT: "GitHub-Actions-Lighthouse-CI/1.0"
       run: |
         echo "User-Agent: $USER_AGENT"
-        curl -H "User-Agent: $USER_AGENT" -I https://lighthouse.mediahaven.cloud
+        echo "Testing server connectivity..."
+        curl -H "User-Agent: $USER_AGENT" -H "Accept: application/json" -I https://lighthouse.mediahaven.cloud || echo "Server connectivity test failed"
 
-    - name: Run Lighthouse CI
+    - name: Run Lighthouse CI with Retry Logic
       shell: bash
       env:
         LHCI_SERVER_TOKEN: ${{ inputs.lhci_server_token }}
