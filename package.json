@@ -8,7 +8,7 @@
     "build": "next build --webpack",
     "build:analyze": "ANALYZE=true next build",
     "start": "next start",
-    "lint": "next lint",
+    "lint": "eslint .",
     "services:start": "docker compose up -d",
     "lighthouse:analyze:preview": "lhci autorun --collect.url=https://preview.joshuamcnabb.ca",
     "lighthouse:analyze:production": "lhci autorun --collect.url=https://joshuamcnabb.ca"
