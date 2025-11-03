@@ -31,7 +31,7 @@
     "@types/node": "^24.9.2",
     "@types/react": "19.2.2",
     "autoprefixer": "^10.4.20",
-    "eslint": "^9.38.0",
+    "eslint": "^9.39.0",
     "eslint-config-next": "16.0.1",
     "postcss": "^8.4.49",
     "sass": "^1.93.2",
