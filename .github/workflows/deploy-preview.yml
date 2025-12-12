@@ -1,12 +1,5 @@
 name: Deploy Preview
 
-env:
-  EMAIL_ADDRESS: ${{ vars.EMAIL_ADDRESS }}
-  RESEND_API_KEY: ${{ secrets.RESEND_API_KEY }}
-  GMAIL_PASSKEY: ${{ secrets.GMAIL_PASSKEY }}
-  RUBY_VERSION: "3.4.7"
-  KAMAL_VERSION: "2.7.0"
-
 on:
   pull_request:
     types: [opened, synchronize, reopened]
@@ -92,30 +85,27 @@ jobs:
       DOCKER_BUILDKIT: 1
 
     steps:
-      - uses: actions/checkout@v5
+      - name: Checkout repository
+        uses: actions/checkout@v3
 
-      - name: Set up Ruby ${{ env.RUBY_VERSION }}
-        uses: ruby/setup-ruby@v1
+      - name: Log in to Docker Hub
+        uses: docker/login-action@v2
         with:
-          ruby-version: ${{ env.RUBY_VERSION }}
-          bundler-cache: true
+          username: ${{ vars.DOCKER_USERNAME }}
+          password: ${{ secrets.DOCKER_TOKEN }}
 
-      - name: Set up Kamal
-        run: gem install kamal -v ${{ env.KAMAL_VERSION }}
-
-      - uses: webfactory/ssh-agent@v0.9.1
+      - name: Build and push Docker image
+        uses: docker/build-push-action@v4
         with:
-          ssh-private-key: ${{ secrets.SSH_PRIVATE_KEY }}
-
-      - uses: docker/setup-buildx-action@v3
-
-      - name: Deploy Preview
-        run: |
-          kamal lock release -c config/deploy.preview.yml
-          kamal deploy -c config/deploy.preview.yml
-        env:
-          DOCKER_USERNAME: ${{ secrets.DOCKER_USERNAME }}
-          DOCKER_PASSWORD: ${{ secrets.DOCKER_PASSWORD }}
+          context: .
+          file: ./Dockerfile
+          push: true
+          tags: |
+            joshuamcnabb/portfolio-preview:latest
+          platforms: linux/amd64
+          build-args: |
+            "EMAIL_ADDRESS=${{ vars.EMAIL_ADDRESS }}"
+            "RESEND_API_KEY=${{ secrets.RESEND_API_KEY }}"
 
   lighthouse:
     needs: [build, deploy]
