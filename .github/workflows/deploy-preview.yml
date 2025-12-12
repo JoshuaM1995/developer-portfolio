@@ -100,9 +100,6 @@ jobs:
           tags: |
             joshuamcnabb/portfolio-preview:latest
           platforms: linux/amd64
-          build-args: |
-            "EMAIL_ADDRESS=${{ vars.EMAIL_ADDRESS }}"
-            "RESEND_API_KEY=${{ secrets.RESEND_API_KEY }}"
 
   lighthouse:
     needs: [build, deploy]
