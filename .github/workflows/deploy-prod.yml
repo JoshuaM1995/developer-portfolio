@@ -74,7 +74,7 @@ jobs:
           file: ./Dockerfile
           push: true
           tags: |
-            joshuamcnabb/portfolio-preview:latest
+            joshuamcnabb/portfolio:latest
           platforms: linux/amd64
           build-args: |
             "EMAIL_ADDRESS=${{ vars.EMAIL_ADDRESS }}"
