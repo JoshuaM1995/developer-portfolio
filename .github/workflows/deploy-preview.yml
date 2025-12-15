@@ -32,7 +32,7 @@ jobs:
 
       - name: Restore cached Next.js build
         id: cache-nextjs-restore
-        uses: actions/cache/restore@v4
+        uses: actions/cache/restore@v5
         with:
           path: |
             ~/.npm
@@ -46,7 +46,7 @@ jobs:
 
       - name: Save Next.js build cache
         id: cache-nextjs-save
-        uses: actions/cache/save@v4
+        uses: actions/cache/save@v5
         with:
           path: |
             ~/.npm
